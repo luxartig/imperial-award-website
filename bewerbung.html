@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jetzt bewerben · Imperial Award</title>
+<meta name="description" content="Bewerben Sie Ihren Betrieb in sechs klaren Schritten für den Imperial Award. Alle Infos zu Ablauf, Unterlagen und Fristen.">
+<meta name="theme-color" content="#0B1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DA8A"/><stop offset=".5" stop-color="#D4A03A"/><stop offset="1" stop-color="#9C6C1A"/></linearGradient>
+    <symbol id="ia-star" viewBox="-1 -1 2 2"><polygon points="0,-1 .247,-.34 .951,-.309 .399,.13 .588,.809 0,.42 -.588,.809 -.399,.13 -.951,-.309 -.247,-.34"/></symbol>
+    <symbol id="ia-mark" viewBox="0 0 120 120">
+      <!-- Facettierte Kristallsäule -->
+      <path d="M47 87 L47 25 L54 14 L62 9 L70 14 L73 24 L73 87 Z" style="fill:var(--mk,currentColor)" fill-opacity=".16"/>
+      <path d="M47 87 L47 25 L54 14 L62 9 L70 14 L73 24 L73 87 Z" style="stroke:var(--mk,currentColor)" fill="none" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M47 25 L60 31 L73 24 M54 14 L60 31 L62 9 M60 31 L60 86 M47 52 L60 64 L73 52" style="stroke:var(--mk,currentColor)" fill="none" stroke-width="1" stroke-opacity=".65"/>
+      <!-- Goldenes Spiralband -->
+      <path d="M43 61 C 41 50, 58 45, 70 39" style="stroke:var(--mk,currentColor)" fill="none" stroke-width="3" stroke-linecap="round" stroke-opacity=".45"/>
+      <path d="M78 86 C 66 83, 46 75, 43 61" style="stroke:var(--mk,currentColor)" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <path d="M70 39 C 80 34, 80 22, 71 16" style="stroke:var(--mk,currentColor)" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <!-- Doppelter Goldring -->
+      <rect x="40" y="88" width="40" height="4" rx="1.5" style="fill:var(--mk,currentColor)"/>
+      <rect x="37" y="93" width="46" height="4" rx="1.5" style="fill:var(--mk,currentColor)"/>
+      <!-- Marmorsockel mit Goldplatte -->
+      <path d="M35 99 L85 99 L93 112 L27 112 Z" style="fill:var(--mk,currentColor)"/>
+      <path d="M41 105.5 L79 105.5" stroke="#0B1020" stroke-opacity=".55" stroke-width="1.4"/>
+      <rect x="24" y="113.5" width="72" height="3" rx="1" style="fill:var(--mk,currentColor)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#form">Zum Formular springen</a>
+
+<header class="hdr solid" data-solid>
+  <div class="in">
+    <a class="brand" href="index.html" aria-label="Imperial Award, zur Startseite"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ia-mark"/></svg><span>IMPERIAL AWARD</span></a>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <a href="index.html#award">Der Award</a>
+      <a href="index.html#ablauf">Termine</a>
+            <a href="index.html#kriterien">Kriterien</a>
+      <a href="magazin.html">Magazin</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+  </div>
+</header>
+
+<main>
+<section class="apply-hero">
+  <div class="in">
+    <span class="eyebrow">Bewerbung · Imperial Award 2027</span>
+    <h1 class="h2" style="max-width:16ch">Zeigen Sie uns, was Ihren Betrieb <em>auszeichnet.</em></h1>
+    <p class="lead">Sechs klare Schritte. Ihre Angaben werden auf diesem Gerät zwischengespeichert, Sie können jederzeit pausieren und später weitermachen.</p>
+  </div>
+</section>
+
+<div class="in apply-grid">
+  <div class="panel" id="form">
+    <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="prog-label"><span id="stepNo">Schritt 1 von 6</span><span id="stepName">Kategorie</span></div>
+
+    <form id="apply" novalidate>
+      <!-- 1 Kategorie -->
+      <fieldset class="fstep" data-name="Start" style="border:0;padding:0;margin:0">
+        <h2>Schön, dass Sie dabei sind.</h2>
+        <p>Ein paar Eckdaten, damit Ihre Bewerbung bei den richtigen Fachleuten landet.</p>
+        <div class="fields">
+          <div class="f"><label for="branche">Branche <span class="req">*</span></label>
+            <input id="branche" name="branche" required placeholder="Ihre Branche">
+            <span class="emsg">Bitte nennen Sie Ihre Branche.</span></div>
+          <div class="f" id="katWrap" hidden><label for="kategorie">Kategorie <span class="req">*</span></label>
+            <select id="kategorie" name="kategorie"></select><span class="emsg">Bitte wählen Sie eine Kategorie.</span></div>
+          <div class="f"><label for="groesse">Betriebsgröße <span class="req">*</span></label>
+            <select id="groesse" name="groesse" required><option value="">Bitte wählen</option><option>1–4 Mitarbeitende</option><option>5–9 Mitarbeitende</option><option>10–49 Mitarbeitende</option><option>50–249 Mitarbeitende</option><option>250 oder mehr</option></select>
+            <span class="hint">Sie treten gegen Betriebe ähnlicher Größe an.</span><span class="emsg">Bitte wählen Sie die Betriebsgröße.</span></div>
+          <div class="f"><label for="email">E-Mail-Adresse <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <span class="hint">Für Bestätigung und Erinnerungen zur Frist.</span><span class="emsg">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span></div>
+        </div>
+      </fieldset>
+
+      <!-- 2 Betrieb -->
+      <fieldset class="fstep" data-name="Betrieb" hidden style="border:0;padding:0;margin:0">
+        <h2>Ihr Betrieb</h2>
+        <p>Die Eckdaten, so wie sie später auf Ihrer Profilseite stehen würden.</p>
+        <div class="fields">
+          <div class="f full"><label for="firma">Name des Betriebs <span class="req">*</span></label><input id="firma" name="firma" autocomplete="organization" required><span class="emsg">Bitte geben Sie den Namen Ihres Betriebs ein.</span></div>
+          <div class="f"><label for="rechtsform">Rechtsform</label><input id="rechtsform" name="rechtsform" placeholder="z. B. GmbH, e. K."></div>
+          <div class="f"><label for="gruendung">Gründungsjahr</label><input id="gruendung" name="gruendung" inputmode="numeric" pattern="\d{4}" placeholder="z. B. 1998"><span class="emsg">Bitte vierstellig eingeben, z. B. 1998.</span></div>
+          <div class="f full"><label for="strasse">Straße und Hausnummer <span class="req">*</span></label><input id="strasse" name="strasse" autocomplete="street-address" required><span class="emsg">Bitte geben Sie Straße und Hausnummer ein.</span></div>
+          <div class="f"><label for="plz">PLZ <span class="req">*</span></label><input id="plz" name="plz" autocomplete="postal-code" inputmode="numeric" required><span class="emsg">Bitte geben Sie die Postleitzahl ein.</span></div>
+          <div class="f"><label for="ort">Ort <span class="req">*</span></label><input id="ort" name="ort" autocomplete="address-level2" required><span class="emsg">Bitte geben Sie den Ort ein.</span></div>
+          <div class="f"><label for="land">Land <span class="req">*</span></label><input id="land" name="land" autocomplete="country-name" value="Deutschland" required><span class="emsg">Bitte geben Sie das Land ein.</span></div>
+          <div class="f"><label for="website">Website</label><input id="website" name="website" type="url" placeholder="https://"><span class="emsg">Bitte mit https:// eingeben.</span></div>
+          <div class="f full"><label for="social">Social-Media-Profile</label><input id="social" name="social" placeholder="Instagram, Facebook, LinkedIn …"></div>
+          <div class="f full"><label for="bewertungen">Link zu Ihren Kundenbewertungen</label><input id="bewertungen" name="bewertungen" type="url" placeholder="z. B. Ihr Google-Unternehmensprofil"><span class="hint">Hilft der Jury beim Kriterium Kundenzufriedenheit.</span><span class="emsg">Bitte mit https:// eingeben.</span></div>
+        </div>
+      </fieldset>
+
+      <!-- 3 Ansprechpartner -->
+      <fieldset class="fstep" data-name="Ansprechpartner" hidden style="border:0;padding:0;margin:0">
+        <h2>Ihr Ansprechpartner</h2>
+        <p>Mit wem dürfen wir bei Rückfragen sprechen?</p>
+        <div class="fields">
+          <div class="f"><label for="anrede">Anrede</label><select id="anrede" name="anrede"><option value="">Keine Angabe</option><option>Frau</option><option>Herr</option><option>Divers</option></select></div>
+          <div class="f"><label for="position">Position im Betrieb <span class="req">*</span></label><input id="position" name="position" autocomplete="organization-title" placeholder="z. B. Inhaberin" required><span class="emsg">Bitte geben Sie Ihre Position ein.</span></div>
+          <div class="f"><label for="vorname">Vorname <span class="req">*</span></label><input id="vorname" name="vorname" autocomplete="given-name" required><span class="emsg">Bitte geben Sie Ihren Vornamen ein.</span></div>
+          <div class="f"><label for="nachname">Nachname <span class="req">*</span></label><input id="nachname" name="nachname" autocomplete="family-name" required><span class="emsg">Bitte geben Sie Ihren Nachnamen ein.</span></div>
+          <div class="f"><label for="email2">E-Mail <span class="req">*</span></label><input id="email2" name="email2" type="email" autocomplete="email" required><span class="emsg">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span></div>
+          <div class="f"><label for="telefon">Telefon <span class="req">*</span></label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required><span class="emsg">Bitte geben Sie eine Telefonnummer ein.</span></div>
+          <div class="f full"><label for="rechnung">Abweichende Rechnungsadresse</label><textarea id="rechnung" name="rechnung" style="min-height:90px"></textarea></div>
+        </div>
+      </fieldset>
+
+      <!-- 4 Begründung -->
+      <fieldset class="fstep" data-name="Begründung" hidden style="border:0;padding:0;margin:0">
+        <h2>Warum Ihr Betrieb?</h2>
+        <p>Schreiben Sie so, wie Sie einem Kunden von Ihrem Betrieb erzählen würden. Ehrlich und konkret wirkt am stärksten.</p>
+        <div class="fields">
+          <div class="f full"><label for="kurz">Kurzbeschreibung des Betriebs <span class="req">*</span></label><textarea id="kurz" name="kurz" maxlength="500" style="min-height:100px" required data-count></textarea><span class="counter"></span><span class="emsg">Bitte beschreiben Sie Ihren Betrieb in wenigen Sätzen.</span></div>
+          <div class="f full"><label for="warum">Warum verdient Ihr Betrieb den Imperial Award? <span class="req">*</span></label>
+            <span class="hint">Hilfreiche Fragen: Was machen Sie besser als andere? Was sagen Ihre Kunden? Wie fördern Sie Ihr Team? Was haben Sie zuletzt Neues gewagt?</span>
+            <textarea id="warum" name="warum" maxlength="2000" required data-count></textarea><span class="counter"></span><span class="emsg">Bitte begründen Sie Ihre Bewerbung.</span></div>
+          <div class="f full"><label for="leistungen">Besondere Leistungen, Projekte, frühere Auszeichnungen</label><textarea id="leistungen" name="leistungen" maxlength="1000" style="min-height:100px" data-count></textarea><span class="counter"></span></div>
+          <div class="f full"><label for="referenzen">Referenzen oder Kundenstimmen</label><textarea id="referenzen" name="referenzen" maxlength="1000" style="min-height:100px" data-count></textarea><span class="counter"></span></div>
+        </div>
+      </fieldset>
+
+      <!-- 5 Uploads -->
+      <fieldset class="fstep" data-name="Uploads" hidden style="border:0;padding:0;margin:0">
+        <h2>Bilder und Unterlagen</h2>
+        <p>Echte Fotos aus Ihrem Alltag sagen der Jury mehr als Werbebilder.</p>
+        <div class="fields">
+          <div class="f full"><label for="logo">Logo <span class="req">*</span></label><div class="drop"><input id="logo" name="logo" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" required></div><span class="files" data-for="logo"></span><span class="emsg">Bitte laden Sie Ihr Logo hoch (SVG, PNG oder JPG).</span></div>
+          <div class="f full"><label for="fotos">Fotos <span class="req">*</span></label><span class="hint">Mindestens 3, höchstens 10: Team, Arbeit, Räume.</span><div class="drop"><input id="fotos" name="fotos" type="file" accept="image/*" multiple required></div><span class="files" data-for="fotos"></span><span class="emsg">Bitte laden Sie 3 bis 10 Fotos hoch.</span></div>
+          <div class="f full"><label for="video">Video oder Link zu einem Video</label><input id="video" name="video" type="url" placeholder="https://"><span class="emsg">Bitte mit https:// eingeben.</span></div>
+          <div class="f full"><label for="nachweise">Nachweise (Zertifikate, Meisterbrief, Presseartikel)</label><div class="drop"><input id="nachweise" name="nachweise" type="file" accept=".pdf,image/*" multiple></div><span class="files" data-for="nachweise"></span></div>
+          <label class="check full" id="bildrechteWrap"><input type="checkbox" id="bildrechte" name="bildrechte" required><span>Ich bestätige, dass wir die Rechte an allen hochgeladenen Bildern und Dateien besitzen. <span class="req">*</span></span></label>
+        </div>
+      </fieldset>
+
+      <!-- 6 Prüfen -->
+      <fieldset class="fstep" data-name="Prüfen &amp; absenden" hidden style="border:0;padding:0;margin:0">
+        <h2>Alles richtig?</h2>
+        <p>Prüfen Sie Ihre Angaben. Mit „Bearbeiten" springen Sie zum jeweiligen Schritt.</p>
+        <div class="sum" id="summary"></div>
+        <div style="display:grid;gap:14px">
+          <label class="check"><input type="checkbox" id="agb" name="agb" required><span>Ich akzeptiere die Teilnahmebedingungen. <span class="req">*</span></span></label>
+          <label class="check"><input type="checkbox" id="dsgvo" name="dsgvo" required><span>Ich habe die Datenschutzhinweise gelesen. <span class="req">*</span></span></label>
+          <label class="check"><input type="checkbox" id="publish" name="publish" required><span>Im Fall einer Auszeichnung dürfen Name, Logo, Fotos und Begründung veröffentlicht werden. <span class="req">*</span></span></label>
+          <label class="check"><input type="checkbox" id="news" name="news"><span>Ich möchte Neuigkeiten zum Imperial Award per E-Mail erhalten (freiwillig, jederzeit abbestellbar).</span></label>
+        </div>
+      </fieldset>
+
+      <div class="nav-btns" id="navBtns">
+        <button type="button" class="btn btn-line" id="back" hidden>Zurück</button>
+        <span></span>
+        <button type="button" class="btn btn-gold" id="next">Weiter</button>
+      </div>
+      <p class="saved" id="saved" aria-live="polite"></p>
+    </form>
+
+    <div class="done-box" id="done" hidden>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#ia-mark"/></svg>
+      <h2>Vielen Dank für Ihre Bewerbung.</h2>
+      <p>Sie erhalten eine Bestätigung per E-Mail. Nach der Vorprüfung melden wir uns bei Ihnen.</p>
+      <p class="demo-note">Vorschau: In dieser Fassung wird noch nichts versendet. Für den Livebetrieb wird das Formular an den Bewerbungs-Server angebunden.</p>
+      <p style="margin-top:22px"><a class="btn btn-line" href="index.html">Zur Startseite</a></p>
+    </div>
+  </div>
+
+  <aside class="side">
+    <div class="card"><h3>Das brauchen Sie</h3><ul><li>Logo als Datei</li><li>3 bis 10 Fotos aus Ihrem Betrieb</li><li>Ein paar Sätze, was Sie auszeichnet</li><li>Optional: Zertifikate, Presseartikel</li></ul></div>
+    <div class="card"><h3>Termine 2027</h3><p>Bewerbungsschluss: 31. März 2027<br>Jury-Bewertung: Mai bis Juli 2027<br>Gala: 18. September 2027, München</p></div>
+    <div class="card"><h3>Fragen?</h3><p>Name Muster, Bewerbungsteam<br>+49 89 000 000 00<br>kontakt@imperial-award.de</p></div>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <div class="legal" style="margin-top:0;border-top:0;padding-top:0"><span>© <span id="yr">2026</span> Imperial Award</span><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Teilnahmebedingungen</a></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  // Unterkategorien je Branche hier eintragen; leere Liste = Feld wird ausgeblendet.
+  var KATEGORIEN={}; // z. B. {"Bäckerei":["Brot","Konditorei"]}
+  var KEY='imperial-award-bewerbung';
+  var form=document.getElementById('apply'), steps=[].slice.call(form.querySelectorAll('.fstep'));
+  var bars=document.querySelectorAll('.prog i'), back=document.getElementById('back'), next=document.getElementById('next');
+  var saved=document.getElementById('saved'), cur=0;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Branche aus dem Link übernehmen (z. B. von der Startseite)
+  try{ var qb=new URLSearchParams(location.search).get('branche'); if(qb) document.getElementById('branche').value=qb; }catch(e){}
+
+  var branche=document.getElementById('branche'), kat=document.getElementById('kategorie'), katWrap=document.getElementById('katWrap');
+  function fillKat(){
+    var list=KATEGORIEN[branche.value]||[];
+    katWrap.hidden=!list.length; kat.required=!!list.length;
+    kat.innerHTML='<option value="">Bitte wählen</option>'+list.map(function(k){return '<option>'+k+'</option>'}).join('');
+  }
+  branche.addEventListener('change',fillKat);
+
+  // Zwischenspeichern auf diesem Gerät (ohne Dateien)
+  function fields(){ return [].slice.call(form.elements).filter(function(el){return el.name && el.type!=='file';}); }
+  function save(){
+    var d={step:cur}; fields().forEach(function(el){ d[el.name]= el.type==='checkbox'?el.checked:el.value; });
+    try{ localStorage.setItem(KEY,JSON.stringify(d)); saved.textContent='Zwischengespeichert'; }catch(e){}
+  }
+  function load(){
+    var d=null; try{ d=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+    if(!d) return;
+    fields().forEach(function(el){ if(!(el.name in d)) return; if(el.type==='checkbox') el.checked=!!d[el.name]; else if(!(el.name==='branche'&&el.value)) el.value=d[el.name]; });
+    saved.textContent='Ihr gespeicherter Entwurf wurde geladen.';
+  }
+  load(); fillKat();
+  var t; form.addEventListener('input',function(e){
+    var f=e.target.closest('.f,.check'); if(f) f.classList.remove('err');
+    if(e.target.name==='email' && !document.getElementById('email2').value) document.getElementById('email2').value=e.target.value;
+    clearTimeout(t); t=setTimeout(save,400);
+  });
+
+  // Zeichenzähler
+  form.querySelectorAll('[data-count]').forEach(function(ta){
+    var c=ta.parentNode.querySelector('.counter');
+    function u(){ c.textContent=ta.value.length+' / '+ta.maxLength; }
+    ta.addEventListener('input',u); u();
+  });
+
+  // Dateinamen anzeigen
+  form.querySelectorAll('input[type=file]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var out=form.querySelector('.files[data-for="'+inp.id+'"]');
+      var n=[].map.call(inp.files,function(f){return f.name});
+      out.textContent=n.length?(n.length+' Datei'+(n.length>1?'en':'')+': '+n.join(', ')):'';
+      inp.closest('.f').classList.remove('err');
+    });
+  });
+
+  function valid(i){
+    var ok=true, first=null;
+    steps[i].querySelectorAll('input,select,textarea').forEach(function(el){
+      if(el.closest('[hidden]') && el.closest('[hidden]')!==steps[i]) return;
+      var bad=!el.checkValidity();
+      if(el.id==='fotos'){ var n=el.files.length; bad = n<3 || n>10; }
+      var box=el.closest('.f,.check');
+      if(box) box.classList.toggle('err',bad);
+      if(bad){ ok=false; if(!first) first=el; }
+    });
+    if(first) first.focus();
+    return ok;
+  }
+
+  function summary(){
+    var map=[
+      ['Start',0,[['Branche','branche'],['Betriebsgröße','groesse'],['E-Mail','email']]],
+      ['Betrieb',1,[['Name','firma'],['Rechtsform','rechtsform'],['Gründungsjahr','gruendung'],['Adresse',null],['Website','website'],['Social Media','social'],['Bewertungen','bewertungen']]],
+      ['Ansprechpartner',2,[['Name',null],['Position','position'],['E-Mail','email2'],['Telefon','telefon']]],
+      ['Begründung',3,[['Kurzbeschreibung','kurz'],['Begründung','warum'],['Leistungen','leistungen'],['Referenzen','referenzen']]],
+      ['Uploads',4,[['Logo','logo'],['Fotos','fotos'],['Video','video'],['Nachweise','nachweise']]]
+    ];
+    function v(id){ var el=document.getElementById(id); if(!el) return ''; if(el.type==='file') return el.files.length?el.files.length+' Datei(en)':''; return el.value.trim(); }
+    var html=map.map(function(s){
+      var rows=s[2].map(function(r){
+        var val = r[1]?v(r[1]) : (r[0]==='Adresse' ? [v('strasse'),[v('plz'),v('ort')].join(' ').trim(),v('land')].filter(Boolean).join(', ') : [v('anrede'),v('vorname'),v('nachname')].filter(Boolean).join(' '));
+        if(!val) return '';
+        if(val.length>220) val=val.slice(0,220)+' …';
+        var d=document.createElement('dd'); d.textContent=val;
+        return '<dt>'+r[0]+'</dt>'+d.outerHTML;
+      }).join('');
+      return '<section><h3>'+s[0]+'<button type="button" data-go="'+s[1]+'">Bearbeiten</button></h3><dl>'+rows+'</dl></section>';
+    }).join('');
+    document.getElementById('summary').innerHTML=html;
+  }
+  document.getElementById('summary').addEventListener('click',function(e){ var b=e.target.closest('[data-go]'); if(b) show(+b.dataset.go); });
+
+  function show(i){
+    cur=i;
+    steps.forEach(function(s,k){ s.hidden=k!==i; });
+    bars.forEach(function(b,k){ b.classList.toggle('done',k<=i); });
+    document.getElementById('stepNo').textContent='Schritt '+(i+1)+' von '+steps.length;
+    document.getElementById('stepName').textContent=steps[i].dataset.name;
+    back.hidden=i===0;
+    next.textContent= i===steps.length-1 ? 'Bewerbung absenden' : 'Weiter';
+    if(i===steps.length-1) summary();
+    var top=document.getElementById('form').getBoundingClientRect().top+window.scrollY-90;
+    if(window.scrollY>top) window.scrollTo(0,top);
+  }
+  next.addEventListener('click',function(){
+    if(!valid(cur)) return;
+    if(cur<steps.length-1){ show(cur+1); save(); return; }
+    form.hidden=true; document.querySelector('.prog').hidden=true; document.querySelector('.prog-label').hidden=true;
+    document.getElementById('done').hidden=false;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+  });
+  back.addEventListener('click',function(){ show(cur-1); });
+  form.addEventListener('submit',function(e){ e.preventDefault(); });
+  show(0);
+})();
+</script>
+</body>
+</html>
