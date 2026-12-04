@@ -32,7 +32,7 @@ async function init() {
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 200);
 
   // Schrift für die Gravur laden (sonst Georgia)
-  try { await document.fonts.load('600 160px "Bodoni Moda"'); } catch (e) {}
+  try { await Promise.all([document.fonts.load('600 160px "Bodoni Moda"'), document.fonts.load('600 160px "Cinzel"'), document.fonts.load('500 80px "Cinzel"')]); } catch (e) {}
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const tex = (canvas, srgb = true) => {
@@ -51,9 +51,9 @@ async function init() {
     // Niedrige Brechung: die Gravur erscheint nur einmal, ohne Spiegelbilder an den Seitenflächen
     // Reflexe der Lichtleisten auf den Facetten lassen ihn als Kristall wirken
     color: 0xffffff, metalness: 0, roughness: 0.0, transmission: 1, thickness: 0.12, ior: 1.08,
-    attenuationColor: new THREE.Color(0xdde7f4), attenuationDistance: 1.6,
+    attenuationColor: new THREE.Color(0xf2f5fa), attenuationDistance: 3.5,
     // Spiegelung so stark wie bei echtem Glas (ca. 4 %), obwohl die Brechung niedrig bleibt
-    specularIntensity: 1, specularColor: new THREE.Color(26, 26, 26), envMapIntensity: 1.6, flatShading: true,
+    specularIntensity: 1, specularColor: new THREE.Color(30, 30, 30), envMapIntensity: 2.4, flatShading: true,
     clearcoat: 0, clearcoatRoughness: 0.05
   });
 
@@ -106,23 +106,24 @@ async function init() {
   trophy.add(textMesh);
 
   // Doppelter Goldring zwischen Sockel und Kristall
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.66, 0.07, 96), gold);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.62, 0.07, 96), gold);
   collar.position.y = BASE_TOP + 0.035; trophy.add(collar);
-  const collar2 = new THREE.Mesh(new THREE.CylinderGeometry(0.585, 0.6, 0.07, 96), gold);
+  const collar2 = new THREE.Mesh(new THREE.CylinderGeometry(0.54, 0.555, 0.07, 96), gold);
   collar2.position.y = BASE_TOP + 0.105; trophy.add(collar2);
-  [[0.65, BASE_TOP + 0.07], [0.595, BASE_TOP + 0.14]].forEach(([r, y]) => {
+  [[0.61, BASE_TOP + 0.07], [0.55, BASE_TOP + 0.14]].forEach(([r, y]) => {
     const l = new THREE.Mesh(new THREE.TorusGeometry(r, 0.01, 10, 96), gold);
     l.rotation.x = Math.PI / 2; l.position.y = y; trophy.add(l);
   });
   const CRY_BOTTOM = BASE_TOP + 0.14;
-  const CRY_H = 2.85, CRY_R = 0.47, CRY_ZK = 0.78, TIP_H = 0.3;
+  const CRY_H = 2.8, CRY_R = 0.46, CRY_ZK = 0.8, TIP_H = 0.4;
 
   // Kristall: achteckig, versetzte Ringe ergeben die typischen Dreiecks-Facetten, Spitze geschliffen
   const cryGeo = (() => {
     const N = 8, rings = [];
-    const levels = [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0];
-    levels.forEach((h, i) => rings.push({ h: h * CRY_H / 3, r: CRY_R * (i % 2 ? 0.93 : 1), off: Math.PI / 8 + (i % 2 ? Math.PI / 8 : 0) }));
-    rings.push({ h: CRY_H + TIP_H * 0.5, r: CRY_R * 0.66, off: Math.PI / 8, dx: -0.03 });
+    // Wenige, lange Schliffe wie beim echten Pokal (lange Rauten über die ganze Höhe)
+    const levels = [0, 0.36, 0.7, 1.0];
+    levels.forEach((h, i) => rings.push({ h: h * CRY_H, r: CRY_R * (i % 2 ? 0.88 : 1), off: Math.PI / 8 + (i % 2 ? Math.PI / 8 : 0) }));
+    rings.push({ h: CRY_H + TIP_H * 0.42, r: CRY_R * 0.6, off: Math.PI / 4, dx: -0.03 });
     const P = (ring, k) => {
       const a = ring.off + k * 2 * Math.PI / N;
       return new THREE.Vector3(Math.cos(a) * ring.r + (ring.dx || 0), ring.h, Math.sin(a) * ring.r * CRY_ZK);
@@ -161,19 +162,19 @@ async function init() {
   cry.position.y = CRY_BOTTOM;
   trophy.add(cry);
   const edges = new THREE.LineSegments(new THREE.EdgesGeometry(cryGeo, 12),
-    new THREE.LineBasicMaterial({ color: 0xe6eeff, transparent: true, opacity: 0.2, blending: THREE.AdditiveBlending, depthWrite: false }));
+    new THREE.LineBasicMaterial({ color: 0xfff6e6, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false }));
   edges.position.y = CRY_BOTTOM;
   trophy.add(edges);
   const sheens = [];
 
   // Goldenes Spiralband: startet am Ring rechts, läuft vorne nach links, hinten herum und endet oben rechts
   const ribbonGeo = (() => {
-    const SEG = 260, W = 0.25, T = 0.018, th0 = 0.4, th1 = 2 * Math.PI + 0.42;
+    const SEG = 300, W = 0.32, T = 0.02, th0 = 0.75, th1 = 2 * Math.PI + 0.35;
     const pts = [], ups = [];
     for (let i = 0; i <= SEG; i++) {
       const u = i / SEG, th = th0 + (th1 - th0) * u;
-      const rx = 0.62 - 0.05 * u, rz = 0.5 - 0.04 * u;
-      const y = (CRY_H + 0.02) * Math.pow(u, 0.92) + 0.03;
+      const rx = 0.6 - 0.04 * u, rz = 0.52 - 0.03 * u;
+      const y = (CRY_H + 0.08) * Math.pow(u, 0.95) + 0.03;
       pts.push(new THREE.Vector3(Math.cos(th) * rx, y, Math.sin(th) * rz));
     }
     const v = [], idx = [];
@@ -183,8 +184,9 @@ async function init() {
       const t = new THREE.Vector3().subVectors(q, o).normalize();
       const radial = new THREE.Vector3(p.x, 0, p.z).normalize();
       let across = new THREE.Vector3(0, 1, 0).sub(t.clone().multiplyScalar(t.y)).normalize();
-      const u = i / SEG, taper = Math.min(1, 0.55 + u * 12, (1 - u) * 7 + 0.3);
-      const w = W * taper;
+      const u = i / SEG;
+      // Unten breit, nach oben schmaler, am Ende weich auslaufend
+      const w = W * (1 - 0.28 * u) * Math.min(1, (1 - u) * 7 + 0.45);
       const outer = radial.clone().multiplyScalar(T / 2), inner = radial.clone().multiplyScalar(-T / 2);
       const top = across.clone().multiplyScalar(w / 2), bot = across.clone().multiplyScalar(-w / 2);
       rows.push([p.clone().add(outer).add(top), p.clone().add(outer).add(bot), p.clone().add(inner).add(bot), p.clone().add(inner).add(top)]);
@@ -277,6 +279,14 @@ async function init() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(90, 48, 32),
     new THREE.MeshBasicMaterial({ map: SKIES.nacht, side: THREE.BackSide, depthWrite: false }));
   scene.add(sky);
+
+  // Warmer Lichtschein hinter dem Pokal wie auf dem Foto. Additiv und nicht 'transparent',
+  // damit er auch durch den Kristall hindurch leuchtet (das Glas wirkt dadurch hell und golden).
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 8.5),
+    new THREE.MeshBasicMaterial({ map: tex(makeRadial(512, 'rgba(255,214,160,0.13)', 'rgba(255,214,160,0)')),
+      blending: THREE.AdditiveBlending, transparent: false, depthWrite: false }));
+  halo.position.set(0, 2.5, -2.4); halo.renderOrder = 2;
+  scene.add(halo);
 
   // Große Laufschrift IMPERIAL AWARD hinter dem Pokal (wird auch durch den Kristall gebrochen)
   const mqTex = tex(makeMarqueeText());
@@ -375,6 +385,7 @@ async function init() {
     const lookY = ty;
     camera.position.set(Math.sin(az) * dist, ty + lift, Math.cos(az) * dist);
     camera.lookAt(tmp.set(0, lookY, 0));
+    halo.position.set(-Math.sin(az) * 2.4, 2.5, -Math.cos(az) * 2.4); halo.quaternion.copy(camera.quaternion);
     animateFx(time, az, dt);
     renderer.render(scene, camera);
   }
@@ -414,6 +425,7 @@ async function init() {
     const a = o.az * Math.PI / 180;
     camera.position.set(Math.sin(a) * o.dist, o.ty + o.lift, Math.cos(a) * o.dist);
     camera.lookAt(0, o.ty, 0);
+    halo.position.set(-Math.sin(a) * 2.4, 2.5, -Math.cos(a) * 2.4); halo.quaternion.copy(camera.quaternion);
     animateFx(o.t || 2.2, a, 0);
     renderer.render(scene, camera);
     return renderer.domElement.toDataURL('image/jpeg', 0.9);
@@ -543,7 +555,7 @@ function makeBaseText(w, h) {
   const g = c.getContext('2d');
   g.textAlign = 'center'; g.textBaseline = 'middle';
   const line = (str, size, y, sp) => {
-    g.font = `600 ${size}px "Bodoni Moda", Georgia, serif`;
+    g.font = `600 ${size}px "Cinzel", "Bodoni Moda", Georgia, serif`;
     try { g.letterSpacing = sp + 'px'; } catch (e) {}
     g.fillStyle = goldGrad(g, 0, y - size / 2, 0, y + size / 2);
     g.fillText(str, w / 2, y);
@@ -571,7 +583,7 @@ function makeCrystalText(w, h) {
   g.globalCompositeOperation = 'source-over';
   g.fillRect(cx - hw * 1.25, bot + h * 0.012, hw * 2.5, h * 0.016);
   const txt = (str, size, y, sp, weight = 600) => {
-    g.font = `${weight} ${size}px "Bodoni Moda", Georgia, serif`;
+    g.font = `${weight} ${size}px "Cinzel", "Bodoni Moda", Georgia, serif`;
     try { g.letterSpacing = sp + 'px'; } catch (e) {}
     g.fillText(str, m, y);
   };
@@ -616,9 +628,9 @@ function makeEnvScene() {
     g.fillStyle = h; g.fillRect(0, 0, 64, 256);
   }
   const gradTex = new THREE.CanvasTexture(grad);
-  const strip = (i, p, w, h) => {
+  const strip = (i, p, w, h, c = 0xffffff) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ map: gradTex, color: new THREE.Color(1, 1, 1).multiplyScalar(i), side: THREE.DoubleSide }));
+      new THREE.MeshBasicMaterial({ map: gradTex, color: new THREE.Color(c).multiplyScalar(i), side: THREE.DoubleSide }));
     m.position.set(...p); m.lookAt(0, p[1], 0); s.add(m);
   };
   strip(2.4, [0, 3.5, 8], 3, 7);       // weiche Front mit Verlauf (keine flächig grauen Facetten)
@@ -626,6 +638,11 @@ function makeEnvScene() {
   strip(9, [5, 3, -0.5], 1.8, 14);     // rechts
   strip(5, [-3.5, 3, -5], 1.4, 14);    // Kantenlicht hinten links
   strip(5, [3.5, 3, -5], 1.4, 14);     // Kantenlicht hinten rechts
+  strip(6, [0, 3, -6], 2.6, 14, 0xffc878); // warmes Gegenlicht wie auf dem Foto (goldene Reflexe im Glas)
+  strip(7, [-2.2, 3, 5], 0.9, 14);     // schmaler Glanz vorne links
+  strip(8, [2.6, 3, 4.2], 0.8, 14);    // schmaler Glanz vorne rechts
+  strip(6, [-4.2, 3, -2.5], 1.0, 14, 0xffd9a0); // warmer Glanz hinten links
+  strip(6, [4.2, 3, 2.5], 1.0, 14, 0xffe2b8);   // warmer Glanz seitlich rechts
   add(0x9fb6e8, 0.9, [0, 2.5, -7], [10, 5, 0.2]);      // kühle Rückwand
   add(0x0e1a35, 1, [0, -7, 0], [30, 0.2, 30]);         // Boden (tief, damit die Streifen nicht abbrechen)
   return s;
