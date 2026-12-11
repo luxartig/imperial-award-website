@@ -86,6 +86,21 @@
     ctx.fillStyle = sg; ctx.fillRect(cx - w, by - w, w * 2, w * 2); ctx.restore();
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(im, x, y, w, h);
+    // Titelschild unter dem Sockel (nur auf breiten Bildschirmen, auf dem Handy liegt dort der Text)
+    if (plate) {
+      plate.classList.toggle('on', !narrow);
+      plate.style.transform = 'translate(' + Math.round(cx) + 'px,' + Math.round(by + 18) + 'px) translateX(-50%)';
+    }
+  }
+  // Branchen-Titel wechseln: ein Award, unten steht wofür
+  const plate = frame.querySelector('.st-plate'), plateB = plate && plate.querySelector('b');
+  const TITLES = ['Beste Apotheke', 'Bestes Restaurant', 'Beste Fahrschule', 'Bester Beauty-Salon', 'Bester Friseur', 'Beste Zahnarztpraxis'];
+  if (plateB && !reduce) {
+    let ti = 0;
+    setInterval(() => {
+      plateB.style.opacity = 0;
+      setTimeout(() => { ti = (ti + 1) % TITLES.length; plateB.textContent = TITLES[ti]; plateB.style.opacity = 1; }, 400);
+    }, 2600);
   }
 
   let prev = performance.now(), visible = true;
