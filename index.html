@@ -86,11 +86,11 @@
           </div>
           <div class="ch"><span class="k">Regional geprüft</span><h2>Wir prüfen Sie <em>vor Ort.</em></h2><p>Wir vergleichen Ihren Betrieb mit Betrieben Ihrer Branche in Ihrer Region: Leistung, Service, Bewertungen und Auftritt.</p></div>
           <div class="ch"><span class="k">Die Jury</span><h2>Die Jury <em>entscheidet.</em></h2><p>Eine unabhängige Jury bewertet jede Bewerbung nach sechs festen Kriterien, offen einsehbar für jeden.</p></div>
-          <div class="ch"><span class="k">Die Auszeichnung</span><h2>Ein Pokal. <em>Ihr Titel.</em></h2><p>Unten auf dem Sockel steht, wofür Sie ausgezeichnet wurden: Beste Apotheke, Bestes Restaurant, Beste Fahrschule.</p></div>
+          <div class="ch"><span class="k">Die Auszeichnung</span><h2>Ein Pokal. <em>Ihr Titel.</em></h2><p>Im Kristall steht, wofür Sie ausgezeichnet wurden, zum Beispiel Beste Apotheke oder Bestes Restaurant. Auf dem Sockel steht Ihr Name.</p></div>
           <div class="ch"><span class="k">Ihr Vorteil</span><h2>Mehr Kunden. <em>Mehr Umsatz.</em></h2><p>Wer als Bester ausgezeichnet ist, wird gefunden, empfohlen und gewählt. Bewerbung bis 31. März 2027.</p><div class="row"><a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a><a class="btn btn-ghost" href="#ablauf">Termine ansehen</a></div></div>
         </div>
       </div>
-      <div class="st-frame"><img id="pokal" src="assets/pokal.jpg" width="864" height="1152" alt="Der Imperial-Award-Pokal: facettierte Kristallsäule mit goldenem Band auf einem dunkelblauen Marmorsockel mit der Aufschrift Imperial Award, Awardwinner 2027"><div class="st-plate" aria-hidden="true"><small>Imperial Award 2027</small><b>Beste Apotheke</b></div></div>
+      <div class="st-frame"><img id="pokal" src="assets/pokal.jpg" width="864" height="1152" alt="Der Imperial-Award-Pokal: facettierte Kristallsäule mit goldenem Band auf einem dunkelblauen Marmorsockel mit der Aufschrift Imperial Award, Awardwinner 2027"></div>
       <span class="st-hint" aria-hidden="true">Scrollen</span>
       <a class="st-skip" href="#inhalt">Überspringen</a>
     </div>
@@ -141,7 +141,7 @@
     <div class="head rv">
       <span class="eyebrow">Der Award</span>
       <h2 class="h2">Ein Pokal. <em>Ihr Titel darauf.</em></h2>
-      <p class="lead">Beim Imperial Award gibt es einen Pokal für alle. Unten auf dem Sockel steht, wofür Sie ausgezeichnet wurden, zusammen mit Ihrem Namen und Ihrer Stadt.</p>
+      <p class="lead">Beim Imperial Award gibt es einen Pokal für alle. Im Kristall ist eingraviert, wofür Sie ausgezeichnet wurden. Auf dem Sockel stehen Ihr Name, Ihre Stadt und das Jahr.</p>
     </div>
     <div class="pillars rv">
       <div class="pillar"><div class="no">I</div><h3>Regional geprüft</h3><p>Wir vergleichen Sie mit Betrieben Ihrer Branche in Ihrer Region. So wird sichtbar, wer vor Ort wirklich der Beste ist.</p></div>
@@ -166,8 +166,8 @@
       <p style="margin-top:30px"><a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a></p>
     </div>
     <div class="title-box rv">
-      <figure class="uses showcase"><img data-pokal-shot src="assets/pokal.jpg" alt="Der Imperial-Award-Pokal aus Kristall, Gold und dunkelblauem Marmor" loading="lazy"><figcaption class="plate"><small>Imperial Award 2027 · Musterstadt</small><b id="plateT">Beste Apotheke</b></figcaption></figure>
-      <p class="title-k">Ihr Titel auf dem Sockel:</p>
+      <figure class="uses showcase"><img data-pokal-shot src="assets/pokal.jpg" alt="Der Imperial-Award-Pokal aus Kristall, Gold und dunkelblauem Marmor" loading="lazy"></figure>
+      <p class="title-k">Ihr Titel, eingraviert im Kristall:</p>
       <div class="titles" role="group" aria-label="Titel auf dem Pokal anzeigen">
         <button class="tier" type="button" aria-pressed="true">Beste Apotheke</button>
         <button class="tier" type="button" aria-pressed="false">Bestes Restaurant</button>
@@ -176,7 +176,7 @@
         <button class="tier" type="button" aria-pressed="false">Bester Friseur</button>
         <button class="tier" type="button" aria-pressed="false">Beste Zahnarztpraxis</button>
       </div>
-      <p class="title-note">Jede Branche hat ihren eigenen Titel.</p>
+      <p class="title-note">Jede Branche hat ihren eigenen Titel. Auf dem Sockel stehen Ihr Name, Ihre Stadt und das Jahr.</p>
     </div>
   </div>
 </section>
@@ -402,7 +402,7 @@
 <div class="mbar"><small>Bewerbung bis 31.03.2027</small><a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a></div>
 
 <script src="app.js"></script>
-<script src="pokalvideo.js?v=4"></script>
+<script src="pokalvideo.js?v=6"></script>
 <script>
 /* ---------- Kapitel der Pokal-Story (das 3D-Modell steuert sich selbst) ---------- */
 (function(){
@@ -441,10 +441,10 @@
 
 /* ---------- Titel auf Pokal und Siegel ---------- */
 (function(){
-  var btns=document.querySelectorAll('.titles .tier'), plate=document.getElementById('plateT'), ring=document.getElementById('sealRing');
-  btns.forEach(function(b){ b.addEventListener('click',function(){
+  var btns=document.querySelectorAll('.titles .tier'), ring=document.getElementById('sealRing');
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){
     var t=b.textContent;
-    plate.textContent=t; ring.textContent=t.toUpperCase()+' · 2027';
+    if(window.IA_engraveShot) window.IA_engraveShot(i); ring.textContent=t.toUpperCase()+' · 2027';
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
   });});
   var f=document.getElementById('verify'), inp=document.getElementById('sealNo'), msg=document.getElementById('verifyMsg');

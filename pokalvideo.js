@@ -7,7 +7,53 @@
   const frame = story && story.querySelector('.st-frame');
   if (!frame) return;
 
-  const N = 121, SRC = i => 'assets/frames/f' + String(i + 1).padStart(3, '0') + '.webp';
+  const N = 121, VER = 2, SRC = i => 'assets/frames/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + VER;
+
+  // Gravur: oben im Kristall der Titel, unten auf dem Sockel der Gewinner (Beispielnamen) und darunter 2027 (im Bild)
+  const TITLES = [
+    ['Beste Apotheke', 'Muster-Apotheke'], ['Bestes Restaurant', 'Restaurant Muster'], ['Beste Fahrschule', 'Fahrschule Muster'],
+    ['Bester Beauty-Salon', 'Beauty-Salon Muster'], ['Bester Friseur', 'Friseur Muster'], ['Beste Zahnarztpraxis', 'Zahnarztpraxis Muster']
+  ];
+  let BOX = null, title = 0, fontOk = false;
+  fetch('assets/frames/boxes.json?v=' + VER).then(r => r.json()).then(b => { BOX = b; last = -1; }).catch(() => {});
+  (document.fonts ? document.fonts.load('600 40px Cinzel') : Promise.resolve()).then(() => { fontOk = true; last = -1; });
+  function fitFont(g, text, maxW, maxH) {
+    let size = maxH; g.font = '600 ' + size + 'px Cinzel, Georgia, serif';
+    const tw = g.measureText(text).width; if (tw > maxW) size *= maxW / tw;
+    return size;
+  }
+  function goldLine(g, text, cx, cy, size, a) {
+    g.font = '600 ' + size + 'px Cinzel, Georgia, serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const gr = g.createLinearGradient(0, cy - size / 2, 0, cy + size / 2);
+    gr.addColorStop(0, '#F6DA8A'); gr.addColorStop(0.55, '#D4A03A'); gr.addColorStop(1, '#9C6C1A');
+    g.globalAlpha = a;
+    g.fillStyle = 'rgba(0,0,0,.55)'; g.fillText(text, cx, cy + Math.max(0.6, size * 0.05));
+    g.fillStyle = gr; g.fillText(text, cx, cy);
+    g.globalAlpha = 1;
+  }
+  // Gravur auf ein Bild zeichnen: fi = Bildnummer, (ox,oy) Bildecke, sc = Maßstab Bild -> Leinwand
+  function engrave(g, fi, ox, oy, sc, ti) {
+    if (!BOX || !fontOk) return;
+    const b = BOX[fi], [tt, nm] = TITLES[ti];
+    const words = tt.toUpperCase().split(' ');
+    // Kristall: Titel in zwei Zeilen, darunter eine feine Zierlinie
+    let [x, y, w, h] = b; x = ox + x * sc; y = oy + y * sc; w *= sc; h *= sc;
+    const cx = x + w / 2;
+    const s1 = fitFont(g, words[0], w * 0.6, h * 0.24), s2 = fitFont(g, words.slice(1).join(' '), w * 0.98, h * 0.24);
+    goldLine(g, words[0], cx, y + h * 0.22, s1, 0.95);
+    goldLine(g, words.slice(1).join(' '), cx, y + h * 0.58, s2, 0.95);
+    g.strokeStyle = 'rgba(212,160,58,.85)'; g.lineWidth = Math.max(0.6, h * 0.012);
+    g.beginPath(); g.moveTo(cx - w * 0.28, y + h * 1.02); g.lineTo(cx + w * 0.28, y + h * 1.02); g.stroke();
+    g.fillStyle = '#D4A03A'; g.beginPath(); const d = h * 0.03;
+    g.moveTo(cx, y + h * 1.02 - d); g.lineTo(cx + d, y + h * 1.02); g.lineTo(cx, y + h * 1.02 + d); g.lineTo(cx - d, y + h * 1.02); g.fill();
+    // Sockel: Name des Gewinners
+    [x, y, w, h] = b.slice(4); x = ox + x * sc; y = oy + y * sc; w *= sc; h *= sc;
+    const sn = fitFont(g, nm.toUpperCase(), w * 0.98, h * 0.56);
+    goldLine(g, nm.toUpperCase(), x + w / 2, y + h * 0.32, sn, 1);
+    const sm = fitFont(g, 'MUSTERSTADT', w * 0.55, h * 0.3);
+    goldLine(g, 'MUSTERSTADT', x + w / 2, y + h * 0.82, sm, 1);
+  }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const imgs = new Array(N);
   const canvas = document.createElement('canvas');
@@ -63,7 +109,7 @@
   function draw(p) {
     const fi = Math.round(p * (N - 1)), im = nearest(fi);
     if (!im) return;
-    const key = fi + ':' + p.toFixed(4) + ':' + W + 'x' + H;
+    const key = fi + ':' + p.toFixed(4) + ':' + W + 'x' + H + ':' + title;
     if (key === last && im === lastFrame) return;
     last = key; lastFrame = im;
     const [zoom, fy] = pose(p);
@@ -86,22 +132,10 @@
     ctx.fillStyle = sg; ctx.fillRect(cx - w, by - w, w * 2, w * 2); ctx.restore();
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(im, x, y, w, h);
-    // Titelschild unter dem Sockel (nur auf breiten Bildschirmen, auf dem Handy liegt dort der Text)
-    if (plate) {
-      plate.classList.toggle('on', !narrow);
-      plate.style.transform = 'translate(' + Math.round(cx) + 'px,' + Math.round(by + 18) + 'px) translateX(-50%)';
-    }
+    engrave(ctx, imgs.indexOf(im), x, y, w / im.width, title);
   }
-  // Branchen-Titel wechseln: ein Award, unten steht wofür
-  const plate = frame.querySelector('.st-plate'), plateB = plate && plate.querySelector('b');
-  const TITLES = ['Beste Apotheke', 'Bestes Restaurant', 'Beste Fahrschule', 'Bester Beauty-Salon', 'Bester Friseur', 'Beste Zahnarztpraxis'];
-  if (plateB && !reduce) {
-    let ti = 0;
-    setInterval(() => {
-      plateB.style.opacity = 0;
-      setTimeout(() => { ti = (ti + 1) % TITLES.length; plateB.textContent = TITLES[ti]; plateB.style.opacity = 1; }, 400);
-    }, 2600);
-  }
+  // Im Kopfbereich wechselt die Branche alle paar Sekunden: ein Award, die Gravur sagt wofür
+  if (!reduce) setInterval(() => { title = (title + 1) % TITLES.length; }, 3000);
 
   let prev = performance.now(), visible = true;
   function loop(now) {
@@ -116,7 +150,7 @@
 
   // Standbilder für die anderen Abschnitte (Jury, Gewinner, Pokal): Bild aus dem Video auf passendem Hintergrund
   const MOODS = { nacht: ['#1E3A6C', '#0B1730'], abend: ['#4a3220', '#140c07'], graphit: ['#3a3f4a', '#0d0e11'], buehne: ['#3b2f7a', '#0d0a24'] };
-  function still(i, mood, w, h) {
+  function still(i, mood, w, h, ti) {
     const im = imgs[i]; if (!im) return null;
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d'), m = MOODS[mood];
@@ -126,15 +160,24 @@
     const th = h * 0.86, tw = th * im.width / im.height;
     g.imageSmoothingQuality = 'high';
     g.drawImage(im, (w - tw) / 2, h * 0.07, tw, th);
+    engrave(g, i, (w - tw) / 2, h * 0.07, tw / im.width, ti || 0);
     return c.toDataURL('image/jpeg', 0.88);
   }
   function snapshots() {
     const V = { full: [0, 'nacht'], 1: [18, 'nacht'], 2: [42, 'abend'], 3: [72, 'graphit'], 4: [100, 'buehne'] };
     const cache = {};
-    const get = k => cache[k] || (cache[k] = still(V[k][0], V[k][1], 800, 1000));
+    const get = k => cache[k] || (cache[k] = still(V[k][0], V[k][1], 800, 1000, shotTitle));
     document.querySelectorAll('[data-pokal-shot]').forEach(img => { const u = get('full'); if (u) { img.src = u; img.style.transform = 'none'; img.style.objectPosition = '50% 50%'; } });
     document.querySelectorAll('[data-shot]').forEach(img => { const k = V[img.dataset.shot] ? img.dataset.shot : 1; const u = get(k); if (u) img.src = u; });
   }
+
+  // Abschnitt „Ihr Vorteil“: Titel-Knöpfe gravieren den Pokal neu
+  let shotTitle = 0;
+  window.IA_engraveShot = function (ti) {
+    shotTitle = ti;
+    const u = imgs[0] && still(0, 'nacht', 800, 1000, ti);
+    if (u) document.querySelectorAll('[data-pokal-shot]').forEach(img => { img.src = u; });
+  };
 
   load(0).then(first => {
     if (!first) { canvas.remove(); return; } // Bilder fehlen: Foto bleibt sichtbar
@@ -149,6 +192,8 @@
     (async () => {
       const need = [18, 42, 72, 100];
       await Promise.all(need.map(load));
+      if (document.fonts) await document.fonts.load('600 40px Cinzel');
+      while (!BOX) await new Promise(r => setTimeout(r, 100));
       snapshots();
       for (const i of order) if (!imgs[i]) await load(i);
     })();
