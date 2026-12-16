@@ -32,8 +32,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hdr.solid{background:rgba(11,16,32,.92);backdrop-filter:blur(10px);border-bottom-color:var(--line-d)}
 .hdr .in{height:var(--hdr);display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-hi);flex:0 0 auto}
-.brand svg{width:40px;height:40px;--mk:url(#gold)}
-.brand span{font-family:var(--mono);font-weight:600;font-size:18px;letter-spacing:.1em;white-space:nowrap}
+.brand img{display:block;height:52px;width:auto}
+.brand-stack img{height:110px}
 .nav{display:flex;gap:24px;margin-left:auto;align-items:center}
 .nav a{color:var(--on-dark);text-decoration:none;font-size:15px;font-weight:500;opacity:.85}
 .nav a:hover{opacity:1;color:var(--gold-hi)}
@@ -55,7 +55,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .menu-btn{display:block}
   .hdr .hdr-cta{display:none}
 }
-@media (max-width:420px){.brand span{font-size:16px}}
+@media (max-width:420px){.brand img{height:42px}.brand-stack img{height:96px}}
 
 /* Feste Bewerben-Leiste auf dem Handy */
 .mbar{display:none}
