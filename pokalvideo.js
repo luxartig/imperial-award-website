@@ -7,7 +7,7 @@
   const frame = story && story.querySelector('.st-frame');
   if (!frame) return;
 
-  const N = 121, VER = 2, SRC = i => 'assets/frames/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + VER;
+  const N = 121, VER = 3, SRC = i => 'assets/frames/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + VER;
 
   // Gravur: oben im Kristall der Titel, unten auf dem Sockel der Gewinner (Beispielnamen) und darunter 2027 (im Bild)
   const TITLES = [
@@ -34,6 +34,7 @@
   }
   // Gravur auf ein Bild zeichnen: fi = Bildnummer, (ox,oy) Bildecke, sc = Maßstab Bild -> Leinwand
   function engrave(g, fi, ox, oy, sc, ti) {
+    return; // Gravur ausgeschaltet (User 2026-12-16)
     if (!BOX || !fontOk) return;
     const b = BOX[fi], [tt, nm] = TITLES[ti];
     const words = tt.toUpperCase().split(' ');
