@@ -509,3 +509,29 @@ body.with-bar{--bar:36px}
 .photo-duo figcaption span{font-size:14px;color:var(--muted-d)}
 .photo-note{margin:12px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6F7894}
 @media (max-width:760px){.photo-duo{grid-template-columns:1fr}}
+
+/* ---------- Runde 8: Anfrage & Vorprüfung (nur neue Elemente, Pokal-Story unberührt) ---------- */
+[hidden]{display:none !important}
+.f[hidden]{display:none}
+#leistungen,#ablauf,#kriterien,#gewinner,#anfrage,#faq{scroll-margin-top:calc(var(--hdr) + var(--bar) + env(safe-area-inset-top,0px))}
+.offer-note{margin-top:28px;font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:#F6F2E6;border-color:var(--gold)}
+.img-slot{position:relative;margin:0;min-width:0;border-radius:4px;overflow:hidden;border:1px dashed rgba(241,207,115,.3);background:radial-gradient(90% 70% at 30% 20%,#25365C,#0F1730 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px;text-align:center}
+.img-slot svg{width:auto;height:34%;max-height:96px;opacity:.4}
+.slot-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);line-height:1.5;max-width:100%;overflow-wrap:anywhere}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.slot-grid .img-slot{aspect-ratio:4/3}
+.portrait-slot{aspect-ratio:4/5;margin-bottom:18px}
+.hof .win .img-slot{position:absolute;inset:0;border:0;border-radius:0;padding-bottom:110px}
+.hof .win .tag{position:absolute;left:16px;top:18px;z-index:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.fair-box{margin-top:48px;max-width:760px}
+.fair-box h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0 0 4px;color:#F6F2E6}
+.fair-box p{margin:0;color:var(--muted-d)}
+.steps p a{color:var(--gold-hi)}
+.inq-grid{padding-block:0}
+.panel .form-note{margin:22px 0 0;font-size:14px;color:var(--muted-l)}
+.panel a{color:var(--gold-ink)}
+.form-send{margin:22px 0 0}
+.contact-card p+p{margin-top:12px}
+.contact-card h3{font-size:18px}
+.contact-card a{color:var(--gold-hi)}
+.light .gap,.panel .gap{background:#FFF1C9;color:#6B4E00}
