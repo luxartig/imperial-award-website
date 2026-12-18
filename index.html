@@ -182,7 +182,7 @@
       <p style="margin-top:30px"><a class="btn btn-gold" href="#anfrage">Kostenlos prüfen &amp; anfragen</a></p>
     </div>
     <div class="title-box rv">
-      <figure class="uses showcase"><img data-pokal-shot src="assets/pokal.jpg" alt="Der Imperial-Award-Pokal aus Kristall, Gold und dunkelblauem Marmor" loading="lazy"></figure>
+      <figure class="uses showcase"><img id="titlePokal" src="assets/pokale/apotheke.webp" alt="Imperial-Award-Pokal mit Gravur „Beste Apotheke“ (Beispiel)" width="900" height="900" loading="lazy" decoding="async"></figure>
       <p class="title-k">Ihr Titel, je nach Branche:</p>
       <div class="titles" role="group" aria-label="Titel auf dem Pokal anzeigen">
         <button class="tier" type="button" aria-pressed="true">Beste Apotheke</button>
@@ -504,7 +504,8 @@
 (function(){
   var btns=document.querySelectorAll('.titles .tier'), ring=document.getElementById('sealRing');
   btns.forEach(function(b,i){ b.addEventListener('click',function(){
-    var t=b.textContent;
+    var t=b.textContent, pk=['apotheke','restaurant','fahrschule','beauty-salon','friseur','zahnarztpraxis'], im=document.getElementById('titlePokal');
+    if(im&&pk[i]){ im.src='assets/pokale/'+pk[i]+'.webp'; im.alt='Imperial-Award-Pokal mit Gravur „'+t+'“ (Beispiel)'; }
     if(window.IA_engraveShot) window.IA_engraveShot(i); ring.textContent=t.toUpperCase()+' · 2027';
     btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
   });});
