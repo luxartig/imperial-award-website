@@ -546,3 +546,4 @@ body.with-bar{--bar:36px}
 .hof .win img{top:34px;bottom:auto;height:auto;aspect-ratio:1/1}
 @media (max-width:860px){.hof .win{aspect-ratio:4/5}.hof .win img{top:10px}}
 #titlePokal{object-position:50% 50%}
+.inq-grid{grid-template-columns:minmax(0,820px);justify-content:center}
