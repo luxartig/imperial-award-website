@@ -585,3 +585,8 @@ body.with-bar{--bar:36px}
 .mz-sparks i:nth-child(1){left:22%}.mz-sparks i:nth-child(2){left:34%;animation-delay:.8s}.mz-sparks i:nth-child(3){left:47%;animation-delay:1.7s}.mz-sparks i:nth-child(4){left:58%;animation-delay:2.5s}.mz-sparks i:nth-child(5){left:69%;animation-delay:3.3s}.mz-sparks i:nth-child(6){left:79%;animation-delay:4.1s}
 @keyframes mzRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-150px) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.mz-art *,.mz-art::after{animation:none !important}.mz-check i::before{width:100%}}
+
+/* Runde 11: Sprach-Umschalter DE/EN */
+.nav .lang-sw{font:600 12px var(--mono);letter-spacing:.14em;border:1px solid var(--line-d);border-radius:999px;padding:6px 11px;opacity:.9}
+.nav .lang-sw:hover{border-color:var(--gold);color:var(--gold-hi)}
+@media (max-width:980px){.nav .lang-sw{align-self:flex-start;margin-top:14px;border-bottom:1px solid var(--line-d);padding:8px 14px}}

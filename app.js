@@ -9,11 +9,11 @@
     btn.addEventListener('click',function(){
       var open=nav.classList.toggle('open');
       btn.setAttribute('aria-expanded',open?'true':'false');
-      btn.textContent=open?'Schließen':'Menü';
+      btn.textContent=open?(btn.dataset.close||'Schließen'):(btn.dataset.open||'Menü');
       if(hdr) hdr.classList.add('solid');
     });
     nav.addEventListener('click',function(e){
-      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='Menü';}
+      if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent=(btn.dataset.open||'Menü');}
     });
   }
 
