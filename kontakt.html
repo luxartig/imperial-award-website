@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=38">
+<link rel="stylesheet" href="styles.css?v=39">
 <link rel="alternate" hreflang="de" href="kontakt.html">
 <link rel="alternate" hreflang="en" href="en-kontakt.html">
 </head>
@@ -52,7 +52,7 @@
         <div class="fields">
           <div class="f"><label for="kName">Vor- und Nachname <span class="req">*</span></label><input id="kName" name="name" autocomplete="name" required aria-required="true" aria-describedby="kName-e" type="text"><span class="emsg" id="kName-e">Bitte geben Sie Ihren Namen ein.</span></div>
           <div class="f"><label for="kMail">E-Mail <span class="req">*</span></label><input id="kMail" name="email" autocomplete="email" required aria-required="true" aria-describedby="kMail-e" type="email"><span class="emsg" id="kMail-e">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span></div>
-          <div class="f full"><label for="kThema">Thema <span class="opt">(optional)</span></label><select id="kThema" name="thema"><option value="Allgemein">Allgemeine Frage</option><option value="Gold">Paket Gold</option><option value="Platin">Paket Platin</option><option value="Diamant">Paket Diamant</option><option value="Gala">Gala 2027</option><option value="Magazin">Unternehmensporträt / Magazin</option></select></div>
+          <div class="f full"><label for="kThema">Thema <span class="opt">(optional)</span></label><select id="kThema" name="thema"><option value="Allgemein">Allgemeine Frage</option><option value="Gold">Paket Gold</option><option value="Platin">Paket Platin</option><option value="Diamant">Paket Diamant</option><option value="VIP">VIP / Individuelle Anfrage</option><option value="Gala">Gala 2027</option><option value="Magazin">Unternehmensporträt / Magazin</option></select></div>
           <div class="f full" id="magQty" hidden><label for="magQtySelect">Gewünschte Auflage (optional)</label><select name="auflage" id="magQtySelect"><option value="">Noch nicht festgelegt</option><option value="50">50 Exemplare</option><option value="100">100 Exemplare</option><option value="Individual">Individuelle Stückzahl</option></select></div><div class="f full"><label for="kText">Ihre Nachricht <span class="req">*</span></label><textarea id="kText" name="nachricht" required aria-required="true" aria-describedby="kText-e" rows="5"></textarea><span class="emsg" id="kText-e">Bitte schreiben Sie uns eine kurze Nachricht.</span></div>
         </div>
         <p class="form-note">Hinweise zur Verarbeitung Ihrer Daten finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
@@ -75,7 +75,7 @@
     <nav class="foot-legal" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="cookies.html">Cookie-Richtlinie</a><button type="button" class="cc-open">Cookie-Einstellungen</button><a href="siegelnutzung.html">Siegelnutzung</a></nav>
   </div>
 </footer>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="cookie.js?v=1"></script>
 <script>document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear());</script>
 <script>
