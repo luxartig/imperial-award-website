@@ -693,3 +693,10 @@ body.with-bar{--bar:36px}
 .foot-links a:hover{color:var(--gold-hi)}
 @media (max-width:640px){.foot-short{grid-template-columns:1fr}}
 .light .sec-cta,.final .sec-cta{margin-top:30px}
+
+/* Runde 15: Kapitel-Leiste in der 3D-Story weg, Text mittig (wie Ginos PDF) */
+.st-steps{display:none}
+@media (min-width:861px){
+  .chapters{display:grid;min-height:0}
+  .ch{position:relative;inset:auto;grid-area:1/1;align-self:center}
+}
