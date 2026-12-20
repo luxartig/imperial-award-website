@@ -30,3 +30,41 @@
     });
   }
 })();
+
+/* Ruhige Text-Animation: Überschriften erscheinen Wort für Wort aus einer weichen Unschärfe,
+   Fließtext blendet langsam ein. Langsam, gleichmäßig, ohne Sprünge – wirkt beruhigend. */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  var heads=[].slice.call(document.querySelectorAll('main h1, main h2, main .eyebrow, main .lead, main .h3x, main .crit-list h3, main .br-card h3, main .pk-card .pk-sub'))
+    .filter(function(el){return !el.closest('#story')&&!el.closest('.no-calm');});
+  function split(node){
+    [].slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var parts=n.textContent.split(/(\s+)/), f=document.createDocumentFragment();
+        parts.forEach(function(p){ if(!p) return; if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
+          var s=document.createElement('span'); s.className='cw'; s.textContent=p; f.appendChild(s); });
+        n.parentNode.replaceChild(f,n);
+      } else if(n.nodeType===1 && !/^(BR|IMG|SVG)$/i.test(n.tagName)) split(n);
+    });
+  }
+  var io=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(!en.isIntersecting) return; var el=en.target; io.unobserve(el);
+      var ws=el.querySelectorAll('.cw'); for(var i=0;i<ws.length;i++) ws[i].style.transitionDelay=(Math.min(i,24)*0.07)+'s';
+      requestAnimationFrame(function(){el.classList.add('calm-in');}); });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.1});
+  heads.forEach(function(el){
+    if(/^H[12]$/.test(el.tagName)||el.classList.contains('h3x')||el.tagName==='H3'||el.classList.contains('pk-sub')){split(el);el.classList.add('calm-words');}
+    else el.classList.add('calm-fade');
+    io.observe(el);
+  });
+})();
+
+/* Helle Abschnitte: das Nebelgrau fährt beim Erreichen von links über den dunkelblauen Grund */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  var secs=[].slice.call(document.querySelectorAll('main .sec.light'));
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('ia-lit'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -25% 0px'});
+  secs.forEach(function(s){ var r=s.getBoundingClientRect(); if(r.top<innerHeight*.75) return; s.classList.add('ia-wipe'); io.observe(s); });
+})();

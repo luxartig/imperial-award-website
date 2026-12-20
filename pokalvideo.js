@@ -7,7 +7,7 @@
   const frame = story && story.querySelector('.st-frame');
   if (!frame) return;
 
-  const N = 121, VER = 3, SRC = i => 'assets/frames/f' + String(i + 1).padStart(3, '0') + '.webp?v=' + VER;
+  const N = 120, VER = 3, SRC = i => 'assets/award360/f-' + String(i).padStart(3, '0') + '.webp?v=' + VER;
 
   // Gravur: oben im Kristall der Titel, unten auf dem Sockel der Gewinner (Beispielnamen) und darunter 2027 (im Bild)
   const TITLES = [
@@ -15,7 +15,7 @@
     ['Bester Beauty-Salon', 'Beauty-Salon Muster'], ['Bester Friseur', 'Friseur Muster'], ['Beste Zahnarztpraxis', 'Zahnarztpraxis Muster']
   ];
   let BOX = null, title = 0, fontOk = false;
-  fetch('assets/frames/boxes.json?v=' + VER).then(r => r.json()).then(b => { BOX = b; last = -1; }).catch(() => {});
+  fetch('assets/frames/boxes.json?v=3').then(r => r.json()).then(b => { BOX = b; last = -1; }).catch(() => {});
   (document.fonts ? document.fonts.load('600 40px Cinzel') : Promise.resolve()).then(() => { fontOk = true; last = -1; });
   function fitFont(g, text, maxW, maxH) {
     let size = maxH; g.font = '600 ' + size + 'px Cinzel, Georgia, serif';
@@ -119,20 +119,28 @@
     let h = H * (narrow ? 0.5 : 0.8);
     if (narrow) h = Math.min(h, W * 1.15 * im.height / im.width);
     h *= zoom;
-    const w = h * im.width / im.height;
+    let w = h * im.width / im.height;
     // Mittelpunkt: breite Bildschirme rechts neben dem Text, Handy etwas nach oben
-    const cx = wide ? W / 2 + 0.24 * Math.min(W, 1320) : W / 2;
-    const cy = narrow ? H * 0.33 : H * 0.5;
-    const x = cx - w / 2, y = cy - fy * h;
+    let cx = wide ? W / 2 + 0.24 * Math.min(W, 1320) : W / 2;
+    let cy = narrow ? H * 0.33 : H * 0.5;
+    let x = cx - w / 2, y = cy - fy * h, alpha = 1;
+    // Startseite: Position, Größe und Deckkraft kommen aus der Choreografie (window.IA_pose)
+    if (window.IA_pose) {
+      const q = window.IA_pose(p, W, H);
+      h = q.h; w = h * im.width / im.height; cx = q.cx; cy = q.cy; alpha = q.a;
+      x = cx - w / 2; y = cy - h / 2;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = alpha;
     // Weicher Bodenschatten unter dem Sockel
-    const by = y + h * 0.985, sg = ctx.createRadialGradient(cx, by, 0, cx, by, w * 0.6);
-    sg.addColorStop(0, 'rgba(0,0,0,.45)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.save(); ctx.translate(cx, by); ctx.scale(1, 0.18); ctx.translate(-cx, -by);
+    const by = y + h * 0.97, sg = ctx.createRadialGradient(cx, by, 0, cx, by, w * 0.6);
+    sg.addColorStop(0, 'rgba(0,0,0,.5)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save(); ctx.translate(cx, by); ctx.scale(1, 0.16); ctx.translate(-cx, -by);
     ctx.fillStyle = sg; ctx.fillRect(cx - w, by - w, w * 2, w * 2); ctx.restore();
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(im, x, y, w, h);
+    ctx.globalAlpha = 1;
     engrave(ctx, imgs.indexOf(im), x, y, w / im.width, title);
   }
   // Im Kopfbereich wechselt die Branche alle paar Sekunden: ein Award, die Gravur sagt wofür
@@ -147,6 +155,7 @@
     cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 6));
     if (Math.abs(target - cur) < 0.0002) cur = target;
     draw(cur);
+    if (window.IA_tick) window.IA_tick(cur);
   }
 
   // Standbilder für die anderen Abschnitte (Jury, Gewinner, Pokal): Bild aus dem Video auf passendem Hintergrund
@@ -187,6 +196,7 @@
     new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(story);
     frame.classList.add('webgl');
     requestAnimationFrame(loop);
+    window.IA_live = true;
     // Restliche Bilder nacheinander, zuerst grob verteilt (sofort drehbar), dann alle
     const order = [];
     for (let s = 16; s >= 1; s = s >> 1) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
@@ -194,7 +204,6 @@
       const need = [18, 42, 72, 100];
       await Promise.all(need.map(load));
       if (document.fonts) await document.fonts.load('600 40px Cinzel');
-      while (!BOX) await new Promise(r => setTimeout(r, 100));
       snapshots();
       for (const i of order) if (!imgs[i]) await load(i);
     })();

@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0B1020">
 <meta property="og:title" content="Kontakt · Imperial Award">
 <meta property="og:description" content="Kontakt zum Imperial Award: Schreiben Sie uns, wir melden uns bei Ihnen.">
-<meta property="og:image" content="assets/pokal.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta property="og:image" content="assets/pokal.jpg?v=6">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=38">
 <link rel="alternate" hreflang="de" href="kontakt.html">
 <link rel="alternate" hreflang="en" href="en-kontakt.html">
 </head>
@@ -23,16 +23,17 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="hdr solid" data-solid>
   <div class="in">
-    <a class="brand" href="index.html" aria-label="Imperial Award, zur Startseite"><img src="assets/logo/imperial-award-logo-quer.svg" alt="Imperial Award" width="129" height="44"></a>
+    <a class="brand" href="index.html" aria-label="Imperial Award, zur Startseite"><img src="assets/logo/imperial-award-logo-quer.svg?v=2" alt="Imperial Award" width="129" height="44"></a>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <a href="award.html">Der Award</a>
       <a href="bewertung.html">Bewertung</a>
+      <a class="jury-nav-link" href="jury.html">Jurymitglied werden</a>
       <a href="leistungen.html">Leistungen</a>
       <a href="gala.html">Gala</a>
       <a href="magazin.html">Magazin</a>
       <a href="faq.html">FAQ</a>
-      <a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a>
-      <a class="lang-sw" href="en-kontakt.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-gold" href="bewerbung.html">Kostenlos bewerben</a>
+      <a class="lang-sw" href="en-kontakt.html" hreflang="en" lang="en" aria-label="Englische Version">EN</a>
     </nav>
     <button class="menu-btn" type="button" data-open="Menü" data-close="Schließen" aria-expanded="false" aria-controls="nav">Menü</button>
   </div>
@@ -42,7 +43,7 @@
   <div class="in">
     <span class="eyebrow">Kontakt</span>
     <h1 class="h2">Schreiben <em>Sie uns.</em></h1>
-    <p class="lead">Fragen zu Leistungen, Paketen oder zur Gala? Wir melden uns bei Ihnen.</p>
+    <p class="lead">Fragen zur Bewerbung, zu Leistungen, Magazinen, Jury oder Gala? Nutzen Sie unser Kontaktformular.</p>
   </div>
 </section>
 <section class="sec dark2 form-sec">
@@ -51,13 +52,13 @@
         <div class="fields">
           <div class="f"><label for="kName">Vor- und Nachname <span class="req">*</span></label><input id="kName" name="name" autocomplete="name" required aria-required="true" aria-describedby="kName-e" type="text"><span class="emsg" id="kName-e">Bitte geben Sie Ihren Namen ein.</span></div>
           <div class="f"><label for="kMail">E-Mail <span class="req">*</span></label><input id="kMail" name="email" autocomplete="email" required aria-required="true" aria-describedby="kMail-e" type="email"><span class="emsg" id="kMail-e">Bitte geben Sie eine gültige E-Mail-Adresse ein.</span></div>
-          <div class="f full"><label for="kThema">Thema <span class="opt">(optional)</span></label><select id="kThema" name="thema"><option value="Allgemein">Allgemeine Frage</option><option value="Gold">Paket Gold</option><option value="Platin">Paket Platin</option><option value="Diamant">Paket Diamant</option><option value="Gala">Gala 2027</option></select></div>
-          <div class="f full"><label for="kText">Ihre Nachricht <span class="req">*</span></label><textarea id="kText" name="nachricht" required aria-required="true" aria-describedby="kText-e" rows="5"></textarea><span class="emsg" id="kText-e">Bitte schreiben Sie uns eine kurze Nachricht.</span></div>
+          <div class="f full"><label for="kThema">Thema <span class="opt">(optional)</span></label><select id="kThema" name="thema"><option value="Allgemein">Allgemeine Frage</option><option value="Gold">Paket Gold</option><option value="Platin">Paket Platin</option><option value="Diamant">Paket Diamant</option><option value="Gala">Gala 2027</option><option value="Magazin">Unternehmensporträt / Magazin</option></select></div>
+          <div class="f full" id="magQty" hidden><label for="magQtySelect">Gewünschte Auflage (optional)</label><select name="auflage" id="magQtySelect"><option value="">Noch nicht festgelegt</option><option value="50">50 Exemplare</option><option value="100">100 Exemplare</option><option value="Individual">Individuelle Stückzahl</option></select></div><div class="f full"><label for="kText">Ihre Nachricht <span class="req">*</span></label><textarea id="kText" name="nachricht" required aria-required="true" aria-describedby="kText-e" rows="5"></textarea><span class="emsg" id="kText-e">Bitte schreiben Sie uns eine kurze Nachricht.</span></div>
         </div>
         <p class="form-note">Hinweise zur Verarbeitung Ihrer Daten finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
         <p class="form-send"><button class="btn btn-gold" type="submit">Nachricht senden</button></p>
     </form>
-    <div class="panel done-box" id="konDone" tabindex="-1" hidden><h2 class="h3x">Vielen Dank für Ihre Nachricht.</h2><p>Wir melden uns bei Ihnen.</p><div id="konLive" aria-live="polite"></div></div>
+    <div class="panel done-box" id="konDone" tabindex="-1" hidden><h2 class="h3x">Nachricht in der Vorschau geprüft.</h2><p>Dies ist eine interne Vorschau. Ihre Nachricht wurde nicht übertragen.</p><div id="konLive" aria-live="polite"></div></div>
   </div>
 </section>
 </main>
@@ -65,16 +66,18 @@
   <div class="in">
     <div class="foot-grid foot-short">
       <div>
-        <a class="brand brand-stack" href="index.html"><img src="assets/logo/imperial-award-logo.svg" alt="Imperial Award" width="146" height="110"></a>
+        <a class="brand brand-stack" href="index.html"><img src="assets/logo/imperial-award-logo.svg?v=2" alt="Imperial Award" width="146" height="110"></a>
         <p class="foot-slogan">Excellence. Made Visible.</p>
       </div>
-      <nav class="foot-links" aria-label="Fußzeile"><a href="kontakt.html">Kontakt</a><a href="magazin.html">Magazin</a><a href="faq.html">FAQ</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <nav class="foot-links" aria-label="Fußzeile"><a href="kontakt.html">Kontakt</a><a href="magazin.html">Magazin</a><a href="faq.html">FAQ</a><a href="jury.html">Als Jurymitglied bewerben</a></nav>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> Imperial Award</span></div>
+    <div class="legal"><span>© <span id="yr">2027</span> IMPERIAL AWARD | VIATORA LIMITED</span><span>Operated by VIATORA LIMITED | CRO 795054 | VAT IE4049146QH</span></div>
+    <nav class="foot-legal" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="cookies.html">Cookie-Richtlinie</a><button type="button" class="cc-open">Cookie-Einstellungen</button><a href="siegelnutzung.html">Siegelnutzung</a></nav>
   </div>
 </footer>
-<script src="app.js?v=2"></script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="app.js?v=4"></script>
+<script src="cookie.js?v=1"></script>
+<script>document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear());</script>
 <script>
 (function(){
   var f=document.getElementById('konForm'); if(!f) return;
@@ -83,6 +86,7 @@
   function check(el){ var ok=el.value.trim()!=='' && el.checkValidity(); var w=el.closest('.f'); w.classList.toggle('err',!ok); el.setAttribute('aria-invalid',ok?'false':'true'); return ok; }
   req.forEach(function(el){ ['blur','change'].forEach(function(ev){ el.addEventListener(ev,function(){ if(el.closest('.f').classList.contains('err')) check(el); }); }); });
   try{ var q=new URLSearchParams(location.search).get('thema'), s=document.getElementById('kThema'); if(q&&s){ [].forEach.call(s.options,function(o){ if(o.value.toLowerCase()===q.toLowerCase()) s.value=o.value; }); } }catch(e){}
+  var topic=document.getElementById('kThema'), mag=document.getElementById('magQty'), qty=document.getElementById('magQtySelect'); function showMag(){mag.hidden=topic.value!=='Magazin';qty.disabled=mag.hidden;} topic.addEventListener('change',showMag); try{var n=new URLSearchParams(location.search).get('auflage');if(n&&Array.from(qty.options).some(o=>o.value===n))qty.value=n;}catch(e){} showMag();
   f.addEventListener('submit',function(e){
     var first=null; req.forEach(function(el){ if(!check(el) && !first) first=el; });
     if(first){ e.preventDefault(); first.focus(); return; }
@@ -93,5 +97,6 @@
   });
 })();
 </script>
+<script src="fog.js?v=5" defer></script>
 </body>
 </html>

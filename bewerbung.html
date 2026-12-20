@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0B1020">
 <meta property="og:title" content="Jetzt bewerben · Imperial Award">
 <meta property="og:description" content="Bewerben Sie sich für den Imperial Award: Erzählen Sie uns von Ihrem Unternehmen.">
-<meta property="og:image" content="assets/pokal.jpg">
-<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<meta property="og:image" content="assets/pokal.jpg?v=6">
+<link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=38">
 <link rel="alternate" hreflang="de" href="bewerbung.html">
 <link rel="alternate" hreflang="en" href="en-bewerbung.html">
 </head>
@@ -23,16 +23,17 @@
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="hdr solid" data-solid>
   <div class="in">
-    <a class="brand" href="index.html" aria-label="Imperial Award, zur Startseite"><img src="assets/logo/imperial-award-logo-quer.svg" alt="Imperial Award" width="129" height="44"></a>
+    <a class="brand" href="index.html" aria-label="Imperial Award, zur Startseite"><img src="assets/logo/imperial-award-logo-quer.svg?v=2" alt="Imperial Award" width="129" height="44"></a>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <a href="award.html">Der Award</a>
       <a href="bewertung.html">Bewertung</a>
+      <a class="jury-nav-link" href="jury.html">Jurymitglied werden</a>
       <a href="leistungen.html">Leistungen</a>
       <a href="gala.html">Gala</a>
       <a href="magazin.html">Magazin</a>
       <a href="faq.html">FAQ</a>
-      <a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a>
-      <a class="lang-sw" href="en-bewerbung.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="btn btn-gold" href="bewerbung.html">Kostenlos bewerben</a>
+      <a class="lang-sw" href="en-bewerbung.html" hreflang="en" lang="en" aria-label="Englische Version">EN</a>
     </nav>
     <button class="menu-btn" type="button" data-open="Menü" data-close="Schließen" aria-expanded="false" aria-controls="nav">Menü</button>
   </div>
@@ -40,9 +41,9 @@
 <main id="inhalt">
 <section class="mz-hero sub-hero">
   <div class="in">
-    <span class="eyebrow">Jetzt bewerben</span>
+    <span class="eyebrow">Kostenlose Bewerbung 2027</span>
     <h1 class="h2">Erzählen Sie uns <em>von Ihrem Unternehmen.</em></h1>
-    <p class="lead">Wir prüfen Ihre Anfrage und informieren Sie über die nächsten Schritte.</p>
+    <p class="lead">Ihre Bewerbung ist kostenlos und unverbindlich. Sie garantiert keine Auszeichnung. Über mögliche kostenpflichtige Leistungen informieren wir Sie vor einer verbindlichen Entscheidung.</p>
   </div>
 </section>
 <section class="sec dark2 form-sec">
@@ -59,10 +60,12 @@
           <div class="f full"><label for="bWeb">Website <span class="opt">(optional)</span></label><input id="bWeb" name="website" autocomplete="url" type="url"></div>
           <div class="f full"><label for="bText">Kurze Beschreibung Ihrer Leistung <span class="req">*</span></label><textarea id="bText" name="beschreibung" required aria-required="true" aria-describedby="bText-e" rows="5"></textarea><span class="emsg" id="bText-e">Bitte beschreiben Sie kurz Ihre Leistung.</span></div>
         </div>
-        <p class="form-note">Hinweise zur Verarbeitung Ihrer Daten finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <p class="form-note">Informationen zur Verarbeitung Ihrer Angaben finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+        <div class="f full f-chk"><label><input type="checkbox" name="bestaetigung" required aria-required="true" aria-describedby="bOk-e"><span>Ich bestätige die Richtigkeit meiner Angaben und akzeptiere die <a href="agb.html">Teilnahmebedingungen</a>. <span class="req">*</span></span></label><span class="emsg" id="bOk-e">Bitte bestätigen Sie, um fortzufahren.</span></div>
+        <div class="f full f-chk"><label><input type="checkbox" name="newsletter"><span>Ich möchte per E-Mail Neuigkeiten und Angebote von IMPERIAL AWARD erhalten. Widerruf jederzeit möglich. <span class="opt">(optional)</span></span></label></div>
         <p class="form-send"><button class="btn btn-gold" type="submit">Bewerbung absenden</button></p>
     </form>
-    <div class="panel done-box" id="bewDone" tabindex="-1" hidden><h2 class="h3x">Vielen Dank für Ihre Bewerbung.</h2><p>Wir haben Ihre Angaben erhalten und melden uns bei Ihnen.</p><div id="bewLive" aria-live="polite"></div></div>
+    <div class="panel done-box" id="bewDone" tabindex="-1" hidden><h2 class="h3x">Bewerbung in der Vorschau geprüft.</h2><p>Dies ist eine interne Vorschau. Ihre Angaben wurden nicht übermittelt.</p><div id="bewLive" aria-live="polite"></div></div>
   </div>
 </section>
 </main>
@@ -70,16 +73,18 @@
   <div class="in">
     <div class="foot-grid foot-short">
       <div>
-        <a class="brand brand-stack" href="index.html"><img src="assets/logo/imperial-award-logo.svg" alt="Imperial Award" width="146" height="110"></a>
+        <a class="brand brand-stack" href="index.html"><img src="assets/logo/imperial-award-logo.svg?v=2" alt="Imperial Award" width="146" height="110"></a>
         <p class="foot-slogan">Excellence. Made Visible.</p>
       </div>
-      <nav class="foot-links" aria-label="Fußzeile"><a href="kontakt.html">Kontakt</a><a href="magazin.html">Magazin</a><a href="faq.html">FAQ</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+      <nav class="foot-links" aria-label="Fußzeile"><a href="kontakt.html">Kontakt</a><a href="magazin.html">Magazin</a><a href="faq.html">FAQ</a><a href="jury.html">Als Jurymitglied bewerben</a></nav>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> Imperial Award</span></div>
+    <div class="legal"><span>© <span id="yr">2027</span> IMPERIAL AWARD | VIATORA LIMITED</span><span>Operated by VIATORA LIMITED | CRO 795054 | VAT IE4049146QH</span></div>
+    <nav class="foot-legal" aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="cookies.html">Cookie-Richtlinie</a><button type="button" class="cc-open">Cookie-Einstellungen</button><a href="siegelnutzung.html">Siegelnutzung</a></nav>
   </div>
 </footer>
-<script src="app.js?v=2"></script>
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="app.js?v=4"></script>
+<script src="cookie.js?v=1"></script>
+<script>document.getElementById('yr').textContent=Math.max(2027,new Date().getFullYear());</script>
 <script>
 (function(){
   var f=document.getElementById('bewForm'); if(!f) return;
@@ -98,5 +103,6 @@
   });
 })();
 </script>
+<script src="fog.js?v=5" defer></script>
 </body>
 </html>
