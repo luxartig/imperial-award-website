@@ -590,3 +590,45 @@ body.with-bar{--bar:36px}
 .nav .lang-sw{font:600 12px var(--mono);letter-spacing:.14em;border:1px solid var(--line-d);border-radius:999px;padding:6px 11px;opacity:.9}
 .nav .lang-sw:hover{border-color:var(--gold);color:var(--gold-hi)}
 @media (max-width:980px){.nav .lang-sw{align-self:flex-start;margin-top:14px;border-bottom:1px solid var(--line-d);padding:8px 14px}}
+
+/* Runde 12: Award-Begriff, Pakete, Jury-Karten, Bewertungsablauf, dezente Termin-Leiste, Kontraste */
+.dl-bar{background:var(--night-2);color:var(--on-dark);border-bottom:1px solid var(--line-d);font-weight:500}
+.dl-bar b{color:var(--gold-hi)}
+.dl-bar:hover{background:var(--blue)}
+.mz-tag{background:rgba(11,16,32,.88);color:var(--gold-hi);border:1px solid rgba(241,207,115,.35)}
+.mz-rubrik{cursor:default}
+.mz-rubrik:hover{transform:none;box-shadow:none}
+.nav a{opacity:1}
+.shot-note{opacity:1;font-size:11px}
+.plate small,.st-plate small{opacity:.9}
+.art-cover span,.art-fig figcaption{color:rgba(255,255,255,.8)}
+.fair-box .rule-line{margin-top:12px;color:var(--on-dark)}
+.opt{font-weight:400;color:var(--muted-l);font-size:.9em}
+.foot-slogan{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:22px;color:var(--gold-hi)}
+/* Bewertungsablauf */
+.score-flow{margin-top:clamp(36px,5vw,56px);background:var(--paper);border:1px solid var(--line-l);padding:clamp(24px,4vw,40px)}
+.score-flow h3{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,30px);margin:0 0 18px;color:var(--ink)}
+.score-flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:sf}
+.score-flow li{counter-increment:sf;min-width:0}
+.score-flow li b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+.score-flow li b::before{content:counter(sf) ". ";color:var(--gold-ink)}
+.score-flow li span{color:var(--muted-l);font-size:15.5px}
+@media (max-width:760px){.score-flow ol{grid-template-columns:1fr}}
+/* Jury-Karten */
+.jury-cards{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.jury-card .portrait .tag{color:var(--on-dark)}
+.jury-card figcaption span{display:block;color:var(--gold-hi);font-size:14.5px;margin-top:2px}
+.jury-card figcaption p{margin:8px 0 0;color:var(--muted-d);font-size:15px}
+/* Pakete */
+.pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.pk-card{display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,36px);border:1px solid var(--line-d);background:linear-gradient(180deg,rgba(27,42,74,.55),rgba(11,16,32,.2));min-width:0}
+.pk-mid{border-color:rgba(241,207,115,.45)}
+.pk-tier{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-hi)}
+.pk-card ul{margin:0;padding-left:18px;color:var(--muted-d);flex:1}
+.pk-price{margin:0;font-family:var(--display);font-size:24px;color:var(--on-dark)}
+.pk-card .btn{align-self:flex-start}
+.pk-note{margin:28px 0 0;color:var(--muted-d);max-width:70ch}
+@media (max-width:860px){.pk-grid{grid-template-columns:1fr}}
+#pakete,#jury{scroll-margin-top:calc(var(--hdr) + var(--bar) + env(safe-area-inset-top,0px))}
+.jury-card .portrait{aspect-ratio:4/3}
+.dark .benefits span,.dark2 .benefits span{color:var(--muted-d)}
