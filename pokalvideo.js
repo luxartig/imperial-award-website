@@ -66,10 +66,9 @@
     return new Promise(res => {
       const im = new Image(); im.decoding = 'async';
       im.onload = () => {
-        const done = b => { imgs[i] = b || im; res(imgs[i]); };
-        if (window.createImageBitmap) createImageBitmap(im).then(done, () => done(null));
-        else if (im.decode) im.decode().then(() => done(null), () => done(null));
-        else done(null);
+        // Normales Bild behalten (iPhone verwirft vorab erzeugte Bitmaps bei Speicherknappheit -> Award blinkt)
+        const done = () => { imgs[i] = im; res(im); };
+        if (im.decode) im.decode().then(done, done); else done();
       };
       im.onerror = () => res(null);
       im.src = SRC(i);
@@ -96,8 +95,9 @@
   let W = 1, H = 1, dpr = 1;
   function resize() {
     W = frame.clientWidth; H = frame.clientHeight; dpr = Math.min(devicePixelRatio || 1, W < 860 ? 1.5 : 2);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    last = -1;
+    const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+    last = -1; if (typeof draw === 'function' && typeof cur === 'number') draw(cur);
   }
 
   function progress() {
