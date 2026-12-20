@@ -28,7 +28,7 @@
   }
   var T1=tex(512,256,7), T2=tex(512,256,31);
   var W=0,H=0,dpr=1;
-  function resize(){ dpr=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=innerHeight; c.width=Math.round(W*.5*dpr); c.height=Math.round(H*.5*dpr); }
+  function resize(){ dpr=1; W=innerWidth; H=innerHeight; c.width=Math.round(W*.5*dpr); c.height=Math.round(H*.5*dpr); }
   resize(); addEventListener('resize',resize);
   // Erster heller Abschnitt nach dunklem Bereich = Übergang
   var edge=document.querySelector('main .light');
@@ -52,6 +52,7 @@
     requestAnimationFrame(frame);
     var t=now/1000, L=level(); shown+=(L-shown)*.08;
     c.style.opacity=shown.toFixed(3);
+    if(shown<.01){ if(!c._clear){ g.clearRect(0,0,c.width,c.height); c._clear=1; } return; } c._clear=0;
     g.clearRect(0,0,c.width,c.height);
     var sy=scrollY*.04;
     layer(T1,t,c.width*.01,2.6,0,1);

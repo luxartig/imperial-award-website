@@ -65,7 +65,13 @@
   function load(i) {
     return new Promise(res => {
       const im = new Image(); im.decoding = 'async';
-      im.onload = () => { imgs[i] = im; res(im); }; im.onerror = () => res(null);
+      im.onload = () => {
+        const done = b => { imgs[i] = b || im; res(imgs[i]); };
+        if (window.createImageBitmap) createImageBitmap(im).then(done, () => done(null));
+        else if (im.decode) im.decode().then(() => done(null), () => done(null));
+        else done(null);
+      };
+      im.onerror = () => res(null);
       im.src = SRC(i);
     });
   }
@@ -89,7 +95,7 @@
 
   let W = 1, H = 1, dpr = 1;
   function resize() {
-    W = frame.clientWidth; H = frame.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    W = frame.clientWidth; H = frame.clientHeight; dpr = Math.min(devicePixelRatio || 1, W < 860 ? 1.5 : 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     last = -1;
   }
@@ -152,7 +158,7 @@
     if (!visible) return;
     const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
     const target = progress();
-    cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 6));
+    cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 11));
     if (Math.abs(target - cur) < 0.0002) cur = target;
     draw(cur);
     if (window.IA_tick) window.IA_tick(cur);
@@ -205,7 +211,7 @@
       await Promise.all(need.map(load));
       if (document.fonts) await document.fonts.load('600 40px Cinzel');
       snapshots();
-      for (const i of order) if (!imgs[i]) await load(i);
+      for (let k = 0; k < order.length; k += 8) await Promise.all(order.slice(k, k + 8).filter(i => !imgs[i]).map(load));
     })();
   });
 })();
