@@ -69,10 +69,6 @@
             <p><b class="hero-sub">Ihre Leistung. Ihre Geschichte. Ihre Bühne.</b></p>
             <div class="row"><a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a><a class="btn btn-ghost" href="award.html">Den Award entdecken</a></div>
           </div>
-          <div class="ch"><span class="k">Sichtbarkeit</span><h2>Leistung <em>sichtbar machen.</em></h2></div>
-          <div class="ch"><span class="k">Branchenübergreifend</span><h2>Exzellenz kennt <em>keine Grenzen.</em></h2></div>
-          <div class="ch"><span class="k">Bewertung</span><h2>Klare <em>Kriterien.</em></h2></div>
-          <div class="ch"><span class="k">Ihre Bühne</span><h2>Ihre Leistung verdient <em>eine Bühne.</em></h2><div class="row"><a class="btn btn-gold" href="bewerbung.html">Jetzt bewerben</a></div></div>
         </div>
       </div>
       <div class="st-frame"><img id="pokal" src="assets/pokal.jpg" width="864" height="1152" alt="Die Imperial-Award-Trophäe: facettierte Kristallsäule mit goldenem Band auf einem dunkelblauen Marmorsockel mit der Aufschrift Imperial Award, Awardwinner 2027"></div>
@@ -193,7 +189,7 @@
     if(hint) hint.style.opacity = p>.03 ? 0 : 1;
     var c=0; for(var i=0;i<cuts.length;i++){ if(p>=cuts[i]) c=i+1; }
     if(c!==last){ last=c;
-      for(var j=0;j<chs.length;j++) chs[j].classList.toggle('on',j===c);
+      for(var j=0;j<chs.length;j++) chs[j].classList.toggle('on',j===Math.min(c,chs.length-1));
       for(var k=0;k<steps.length;k++) steps[k].classList.toggle('on',k<=c);
     }
   }

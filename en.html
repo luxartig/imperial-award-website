@@ -69,10 +69,6 @@
             <p><b class="hero-sub">Your achievement. Your story. Your stage.</b></p>
             <div class="row"><a class="btn btn-gold" href="en-bewerbung.html">Apply now</a><a class="btn btn-ghost" href="en-award.html">Discover the award</a></div>
           </div>
-          <div class="ch"><span class="k">Visibility</span><h2>Making achievement <em>visible.</em></h2></div>
-          <div class="ch"><span class="k">Cross-industry</span><h2>Excellence knows <em>no limits.</em></h2></div>
-          <div class="ch"><span class="k">Assessment</span><h2>Clear <em>criteria.</em></h2></div>
-          <div class="ch"><span class="k">Your stage</span><h2>Your achievement deserves <em>a stage.</em></h2><div class="row"><a class="btn btn-gold" href="en-bewerbung.html">Apply now</a></div></div>
         </div>
       </div>
       <div class="st-frame"><img id="pokal" src="assets/pokal.jpg" width="864" height="1152" alt="The Imperial Award trophy: a faceted crystal column with a golden ribbon on a dark blue marble base inscribed Imperial Award, Awardwinner 2027"></div>
@@ -193,7 +189,7 @@
     if(hint) hint.style.opacity = p>.03 ? 0 : 1;
     var c=0; for(var i=0;i<cuts.length;i++){ if(p>=cuts[i]) c=i+1; }
     if(c!==last){ last=c;
-      for(var j=0;j<chs.length;j++) chs[j].classList.toggle('on',j===c);
+      for(var j=0;j<chs.length;j++) chs[j].classList.toggle('on',j===Math.min(c,chs.length-1));
       for(var k=0;k<steps.length;k++) steps[k].classList.toggle('on',k<=c);
     }
   }
