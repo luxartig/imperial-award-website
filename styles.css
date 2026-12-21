@@ -11,7 +11,7 @@
   --display:"Cormorant Garamond","Cormorant",Garamond,Georgia,serif;
   --body:"Jost","Segoe UI",system-ui,sans-serif;
   --mono:"Cinzel","Trajan Pro",Georgia,serif;
-  --max:1200px; --hdr:72px; --bar:0px; --wine:#6E1423;
+  --max:1200px; --hdr:72px; --bar:0px; --wine:#7A1C2E; --rubin:#7A1C2E; --rubin-hi:#C24A5E;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -935,3 +935,21 @@ html,body{overflow-x:clip}
 @media (max-width:560px){.mz-cta{padding:28px 22px}.mz-cta h2{font-size:27px}.mz-cta .row .btn{width:100%}}
 @media (max-width:980px){.hdr .brand{min-height:44px;display:inline-flex;align-items:center}.art-back{display:inline-flex;align-items:center;min-height:44px}}
 @media (max-width:480px){.s2-intl::before{display:none}}
+
+
+/* ================= Runde 32: Burgunder / Rubin #7A1C2E als Farbakzent ================= */
+/* Gold bleibt die Hauptfarbe (Buttons, Trophäe). Rubin setzt kleine, edle Akzente. */
+.s2-k{background:var(--rubin);color:#F6F3EC;padding:7px 16px 6px;border-radius:999px;letter-spacing:.18em;box-shadow:0 6px 22px -10px rgba(122,28,46,.9);text-shadow:none}
+.light .eyebrow,.light .k{color:var(--rubin)}
+.light a:not(.btn){color:var(--rubin);text-decoration-color:rgba(122,28,46,.45);text-underline-offset:3px}
+.light a:not(.btn):hover{text-decoration-color:var(--rubin)}
+.excl-note{border-left:3px solid var(--rubin)}
+/* VIP-Paket: eigenständiger Rubin-Akzent */
+.pk-vip{border:1px solid rgba(194,74,94,.45);border-top:3px solid var(--rubin);background:linear-gradient(180deg,rgba(122,28,46,.28),rgba(11,16,32,.25))}
+.pk-vip .pk-tier{color:#E58A99}
+.pk-vip .btn-gold{background:var(--rubin);color:#F6F3EC;border:1px solid rgba(246,243,236,.25)}
+.pk-vip .btn-gold:hover{background:#8E2438}
+/* Vorteil-Karten im hellen Bereich: Rubin-Linie und Rubin-Nummer wie im Entwurf */
+.benefit-section .crit-list>div{border-top-color:var(--rubin)}
+.benefit-section .crit-list>div::before{color:var(--rubin)}
+.light .benefits svg{color:var(--rubin)}
