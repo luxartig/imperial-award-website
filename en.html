@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/fonts/archivo-112.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=41">
+<link rel="stylesheet" href="styles.css?v=42">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Imperial Award","slogan":"Excellence. Made Visible.","description":"An award for outstanding businesses and personalities, international and cross-industry."}
 </script>
@@ -175,7 +175,7 @@
 
 <script src="app.js?v=6"></script>
 <script src="cookie.js?v=1"></script>
-<script src="pokalvideo.js?v=14"></script>
+<script src="pokalvideo.js?v=15"></script>
 <script>
 /* ---------- Kapitel der Pokal-Story: Choreografie von Text und Trophäe ---------- */
 (function(){
@@ -194,32 +194,25 @@
   function ease(t){return t*t*(3-2*t)}
   function seg(p,a,b){return ease(cl((p-a)/(b-a)))}
   function lerp(a,b,t){return a+(b-a)*t}
-  // Pose der Trophäe (pokalvideo.js fragt sie pro Bild ab): Mitte -> rechts gross -> Mitte klein
+  // Runde 34: Award steht von Anfang an oben (wie im zweiten Kapitel) und dreht sich beim Scrollen.
+  // Darunter: Text 1 (Hero) ist da -> blendet aus -> Text 2 blendet ein -> blendet beim Weiterscrollen aus.
+  function award(H){ return H*(window.innerWidth>860?.4:.34); }
   window.IA_pose=function(p,W,H){
-    var wide=W>860, m=seg(p,.1,.4), b=seg(p,.55,.82);
-    var c0=[W/2, H*.53, H*.8, .42];
-    var c1=wide?[W/2+.24*Math.min(W,1320), H*.55, H*.86, 1]:[W/2, H*.38, H*.5, 1];
-    var h2=H*(wide?.4:.36), c2=[W/2, 82+h2/2, h2, 1];
-    var q=[]; for(var i=0;i<4;i++) q[i]=lerp(lerp(c0[i],c1[i],m),c2[i],b);
-    return {cx:q[0],cy:q[1],h:q[2],a:q[3]};
+    var h=award(H);
+    return {cx:W/2, cy:82+h/2, h:h, a:1};
   };
-  var kids=[].slice.call(hero.children).concat([].slice.call(hero.querySelectorAll('.s2-l')));
+  function place(el,top,avail,o,lift){
+    var bh=el.offsetHeight, s=Math.min(1,avail/bh);
+    el.style.transform='translate(-50%,'+(top+lift).toFixed(1)+'px) scale('+s.toFixed(4)+')';
+    el.style.opacity=o.toFixed(3); el.classList.toggle('on',o>.5); el.style.pointerEvents=o<.5?'none':'';
+  }
   function tick(p){
-    var vw=story.clientWidth, vh=window.innerHeight, wide=vw>860;
-    var m=seg(p,.1,.4), b=seg(p,.55,.82);
-    var bw=hero.offsetWidth, bh=hero.offsetHeight, sB=wide?.74:.66, s=lerp(1,sB,m);
-    var pad=wide?Math.max(24,(vw-Math.min(vw-48,1240))/2):20;
-    var x=lerp((vw-bw)/2, pad, m);
-    var yA=(vh-bh)/2+18, yB=wide?(vh-bh*s)/2+20:vh-bh*s-64;
-    var y=lerp(yA,yB,m)-70*b;
-    hero.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s.toFixed(4)+')';
-    var ho=1-seg(p,.55,.68); hero.style.opacity=ho; hero.style.pointerEvents=ho<.2?'none':'';
-    // Zeilen: erst mittig, dann linksbündig
-    for(var i=0;i<kids.length;i++){ var k=kids[i]; if(k.classList.contains('s2-title')) continue;
-      var off=k.classList.contains('s2-l')?(hero.querySelector('.s2-title').offsetWidth-k.offsetWidth)/2:(bw-k.offsetWidth)/2;
-      k.style.transform='translateX('+(off*(1-m)).toFixed(1)+'px)'; }
-    next.style.top=(92+vh*(wide?.4:.36))+'px';
-    var no=seg(p,.7,.9); next.style.opacity=no; next.style.transform='translate(-50%,'+((1-no)*34).toFixed(1)+'px)'; next.classList.toggle('on',no>.5);
+    var vh=window.innerHeight, wide=story.clientWidth>860;
+    var top=96+award(vh), avail=Math.max(140,vh-top-(wide?36:100));
+    var ho=1-seg(p,.26,.38);                       // Text 1 blendet aus
+    var no=seg(p,.44,.56)*(1-seg(p,.84,.96));      // Text 2 blendet ein und wieder aus
+    place(hero,top,avail,ho,-(1-ho)*14);
+    place(next,top,avail,no,(1-seg(p,.44,.56))*16-seg(p,.84,.96)*14);
     if(hint) hint.style.opacity=p>.03?0:1;
     window.IA_inStory=p<.999;
   }

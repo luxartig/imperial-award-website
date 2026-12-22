@@ -997,3 +997,14 @@ html,body{overflow-x:clip}
 /* Handy: mehrzeilige Hero-Texte mittig, damit alle Zeilen auf einer Achse stehen */
 @media (max-width:860px){.s2-hero{text-align:center}.s2-intl{justify-content:center;font-size:11.5px;letter-spacing:.1em}.s2-sub{font-size:18px;line-height:1.4}}
 @media (max-width:860px){.s2-hero>.s2-title{margin-inline:auto}.s2-hero .s2-row{justify-content:center}}
+
+/* ================= Runde 34: Award oben von Anfang an, Texte darunter wechseln beim Scrollen ================= */
+.s2-hero,.s2-next{left:50%;top:0;transform-origin:50% 0;text-align:center;width:min(92vw,860px);max-width:none}
+.s2-hero>*,.s2-hero .s2-l{margin-inline:auto}
+.s2-hero .s2-row,.s2-intl{justify-content:center}
+.s2-title{font-size:clamp(38px,5vw,76px)}
+.s2-sub{margin-bottom:10px}.s2-intl{margin-bottom:18px}.s2-ctx{margin:0 auto 22px}
+/* Text 1 blendet beim Laden sanft ein */
+@media (prefers-reduced-motion:no-preference){.s2-hero>*{opacity:0;animation:s2fade .9s ease forwards}.s2-hero>.s2-title{animation-delay:.15s}.s2-hero>.s2-sub{animation-delay:.35s}.s2-hero>.s2-intl{animation-delay:.5s}.s2-hero>.s2-ctx{animation-delay:.6s}.s2-hero>.s2-row{animation-delay:.75s}}
+.s2-next .eyebrow{display:block;margin-bottom:6px}
+@media (max-width:860px){.s2-title{font-size:clamp(34px,9.4vw,48px)}.s2-ctx{font-size:15px}.s2-hero .btn{padding-block:12px}}
