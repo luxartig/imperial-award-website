@@ -7,7 +7,9 @@
   const frame = story && story.querySelector('.st-frame');
   if (!frame) return;
 
-  const N = 120, VER = 3, SRC = i => 'assets/award360/f-' + String(i).padStart(3, '0') + '.webp?v=' + VER;
+  const N = 120, VER = 3,
+    // Runde 33: Award dreht langsamer – beim Scrollen nur eine halbe Drehung (Bilder 0–60), dadurch auch nur halb so viele Bilder zu laden
+    TURN = 0.5, NF = Math.round((N - 1) * TURN) + 1, SRC = i => 'assets/award360/f-' + String(i).padStart(3, '0') + '.webp?v=' + VER;
 
   // Gravur: oben im Kristall der Titel, unten auf dem Sockel der Gewinner (Beispielnamen) und darunter 2027 (im Bild)
   const TITLES = [
@@ -114,7 +116,7 @@
 
   let cur = progress(), last = -1, lastFrame = -1;
   function draw(p) {
-    const fi = Math.round(p * (N - 1)), im = nearest(fi);
+    const fi = Math.round(p * (NF - 1)), im = nearest(fi);
     if (!im) return;
     const key = fi + ':' + p.toFixed(4) + ':' + W + 'x' + H + ':' + title;
     if (key === last && im === lastFrame) return;
@@ -158,7 +160,7 @@
     if (!visible) return;
     const dt = Math.min(0.1, (now - prev) / 1000); prev = now;
     const target = progress();
-    cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 11));
+    cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 4.5));
     if (Math.abs(target - cur) < 0.0002) cur = target;
     draw(cur);
     if (window.IA_tick) window.IA_tick(cur);
@@ -180,7 +182,7 @@
     return c.toDataURL('image/jpeg', 0.88);
   }
   function snapshots() {
-    const V = { full: [0, 'nacht'], 1: [18, 'nacht'], 2: [42, 'abend'], 3: [72, 'graphit'], 4: [100, 'buehne'] };
+    const V = { full: [0, 'nacht'], 1: [10, 'nacht'], 2: [25, 'abend'], 3: [40, 'graphit'], 4: [55, 'buehne'] };
     const cache = {};
     const get = k => cache[k] || (cache[k] = still(V[k][0], V[k][1], 800, 1000, shotTitle));
     document.querySelectorAll('[data-pokal-shot]').forEach(img => { const u = get('full'); if (u) { img.src = u; img.style.transform = 'none'; img.style.objectPosition = '50% 50%'; } });
@@ -205,9 +207,16 @@
     window.IA_live = true;
     // Restliche Bilder nacheinander, zuerst grob verteilt (sofort drehbar), dann alle
     const order = [];
-    for (let s = 16; s >= 1; s = s >> 1) for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i);
+    for (let s = 16; s >= 1; s = s >> 1) for (let i = 0; i < NF; i += s) if (!order.includes(i)) order.push(i);
+    // Runde 33: weitere Bilder erst laden, wenn jemand scrollt/tippt (oder nach 8 s) – erster Aufruf bleibt leicht
+    const start = new Promise(res => {
+      const go = () => { ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => removeEventListener(e, go)); res(); };
+      ['scroll', 'wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, go, { passive: true }));
+      setTimeout(go, 8000);
+    });
     (async () => {
-      const need = [18, 42, 72, 100];
+      await start;
+      const need = [10, 25, 40, 55];
       await Promise.all(need.map(load));
       if (document.fonts) await document.fonts.load('600 40px Cinzel');
       snapshots();
